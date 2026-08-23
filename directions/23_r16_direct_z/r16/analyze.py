@@ -6,9 +6,9 @@ import json
 
 import numpy as np
 
-from opera.r13.analyze_b1 import paired_bootstrap_ci
-from opera.r13.metrics import json_clean
-from opera.r16.config import (
+from r13.analyze_b1 import paired_bootstrap_ci
+from r13.metrics import json_clean
+from r16.config import (
     A0_HYPOTHESIS,
     DELTA_FROZEN_MIN,
     DELTA_OPD_MIN,

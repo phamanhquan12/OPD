@@ -11,16 +11,16 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.v12.config import V12Config, H1_EARLY_STEP, H1_LATE_STEP, H1_MID_STEP
-from opera.v12.data import load_corpus_texts, load_eval_qrels, load_partition
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.r1.block import ScoreBlock, make_block, score_student_block
-from opera.r1.factorize import factorized_oracle, row_center
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.complete import masked_rank_als
-from opera.r2.config import R2Config, K_SWEEP_DEFAULT, R_SWEEP_DEFAULT
-from opera.r2.mask import mask_stats, topk_mask
+from v12.config import V12Config, H1_EARLY_STEP, H1_LATE_STEP, H1_MID_STEP
+from v12.data import load_corpus_texts, load_eval_qrels, load_partition
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from r1.block import ScoreBlock, make_block, score_student_block
+from r1.factorize import factorized_oracle, row_center
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.complete import masked_rank_als
+from r2.config import R2Config, K_SWEEP_DEFAULT, R_SWEEP_DEFAULT
+from r2.mask import mask_stats, topk_mask
 
 
 def _as_v12(cfg: R2Config) -> V12Config:
@@ -54,7 +54,7 @@ def _ckpt(v12: V12Config, step: int):
 
 
 def _try_load_r1_block(cfg: R2Config, v12: V12Config) -> ScoreBlock | None:
-    from opera.r1.block import attach_qrels
+    from r1.block import attach_qrels
 
     run = cfg.r1_root_path / "runs" / "compressibility"
     npz_path = run / "block_scores.npz"
@@ -129,7 +129,7 @@ def run_decompose(
 
     block = _try_load_r1_block(cfg, v12)
     if block is None:
-        from opera.v12.teacher_cache import make_teacher
+        from v12.teacher_cache import make_teacher
 
         student0, _, _ = _load_student_at_ckpt(v12, None)
         index = load_index(v12)

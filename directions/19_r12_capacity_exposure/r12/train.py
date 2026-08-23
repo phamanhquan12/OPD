@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from opera.r12.config import R12Config
-from opera.r12.world import (
+from r12.config import R12Config
+from r12.world import (
     World,
     kappa_nu_residual,
     ndcg_binary,

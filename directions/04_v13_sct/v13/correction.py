@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 import torch
 
-from opera.v13.cone import RankingRegion, ranking_residual
-from opera.v13.solver import solve_independent, solve_sct
+from v13.cone import RankingRegion, ranking_residual
+from v13.solver import solve_independent, solve_sct
 
 
 @dataclass

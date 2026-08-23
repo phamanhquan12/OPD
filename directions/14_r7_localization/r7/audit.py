@@ -7,21 +7,21 @@ import json
 import numpy as np
 import torch
 
-from opera.r1.block import score_student_block
-from opera.r7.common import (
+from r1.block import score_student_block
+from r7.common import (
     c_pack,
     jsonable,
     load_block,
     overlap_report,
 )
-from opera.r7.config import R7Config
-from opera.r7.free_z_score import run_free_z_score
-from opera.r7.memorize import memorize_block
-from opera.r7.train_neural import ckpt_path, make_neural_cfg, run_neural_control
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.train import load_taus
+from r7.config import R7Config
+from r7.free_z_score import run_free_z_score
+from r7.memorize import memorize_block
+from r7.train_neural import ckpt_path, make_neural_cfg, run_neural_control
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from v12.student import make_student
+from v12.train import load_taus
 
 R6_C_AVAIL_FIXED_256 = 0.700
 R6_C_FREEZ_RKL_256 = 0.309
@@ -59,7 +59,7 @@ def run_audit(cfg: R7Config) -> dict:
     v12, block = load_block(cfg)
     T, S0 = block.T, block.S
     gold, doc_rows = block.qrel_rows, block.doc_rows
-    from opera.r1.metrics import metric_bundle
+    from r1.metrics import metric_bundle
     m_T = metric_bundle(T, T, doc_rows, gold)
     m_S0 = metric_bundle(S0, T, doc_rows, gold)
 

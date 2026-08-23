@@ -12,7 +12,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from opera.r12.a1_config import add_a1_args, default_r12_root, default_v12_root
+from r12.a1_config import add_a1_args, default_r12_root, default_v12_root
 
 METHOD_NAME = "SC-OPD"
 METHOD_LONG = "Budgeted Support-Coverage On-Policy Distillation"

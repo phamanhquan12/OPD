@@ -7,19 +7,19 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r1.block import score_student_block
-from opera.r1.factorize import factorized_oracle
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12 as _r2_as_v12
-from opera.r2.decompose import _try_load_r1_block
-from opera.r2.mask import mask_stats, topk_mask
-from opera.r3.complete import masked_rank_softimpute
-from opera.v12.config import V12Config
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.r4.config import K_SWEEP_DEFAULT, R4Config
-from opera.r4.train_k import (
+from r1.block import score_student_block
+from r1.factorize import factorized_oracle
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12 as _r2_as_v12
+from r2.decompose import _try_load_r1_block
+from r2.mask import mask_stats, topk_mask
+from r3.complete import masked_rank_softimpute
+from v12.config import V12Config
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from r4.config import K_SWEEP_DEFAULT, R4Config
+from r4.train_k import (
     ckpt_path,
     ensure_trained,
     make_train_cfg,

@@ -10,18 +10,18 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r12.a1_config import A1Config, PROTOCOL_CLAIM, STUDENTS, TEACHERS
-from opera.r12.metrics_a1 import binary_ndcg, recall_binary
-from opera.r12.train_a1 import load_taus
-from opera.r12.v12wrap import v12_cfg
-from opera.r13.analyze_b1 import paired_bootstrap_ci
-from opera.r13.eval_b1 import encode_queries
-from opera.r13.metrics import json_clean
-from opera.r13.train_b1 import ensure_local_teacher_cache, persist_local_teacher_cache
-from opera.r15.a0 import encode_Z, score_rows
-from opera.r15.config import r13_top32_student_path
-from opera.r16.analyze import decide
-from opera.r16.config import (
+from r12.a1_config import A1Config, PROTOCOL_CLAIM, STUDENTS, TEACHERS
+from r12.metrics_a1 import binary_ndcg, recall_binary
+from r12.train_a1 import load_taus
+from r12.v12wrap import v12_cfg
+from r13.analyze_b1 import paired_bootstrap_ci
+from r13.eval_b1 import encode_queries
+from r13.metrics import json_clean
+from r13.train_b1 import ensure_local_teacher_cache, persist_local_teacher_cache
+from r15.a0 import encode_Z, score_rows
+from r15.config import r13_top32_student_path
+from r16.analyze import decide
+from r16.config import (
     A0_HYPOTHESIS,
     METHOD_LONG,
     METHOD_NAME,
@@ -32,17 +32,17 @@ from opera.r16.config import (
     R16Config,
     log_steps,
 )
-from opera.r16.refine import promotions, refine_z
-from opera.v12.data import load_corpus_texts, load_msmarco_dev
-from opera.v12.evaluate import torch_from
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.trecdl import ensure_trecdl
+from r16.refine import promotions, refine_z
+from v12.data import load_corpus_texts, load_msmarco_dev
+from v12.evaluate import torch_from
+from v12.index import load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.trecdl import ensure_trecdl
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year, ndcg10_manual  # noqa: E402
 
 RETRIEVE_BS = 64

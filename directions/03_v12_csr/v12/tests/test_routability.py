@@ -5,13 +5,13 @@ import unittest
 import numpy as np
 import torch
 
-from opera.v12.routability import (
+from v12.routability import (
     boundary_utility,
     csr_weights,
     ranking_inversions,
     reverse_kl,
 )
-from opera.v12.theory import all_propositions
+from v12.theory import all_propositions
 
 
 class TestRoutability(unittest.TestCase):
@@ -55,7 +55,7 @@ class TestRoutability(unittest.TestCase):
         self.assertTrue(torch.isfinite(kl).all())
 
     def test_frozen_slate_has_no_qrel_field(self):
-        from opera.v12.routability import FrozenSlate
+        from v12.routability import FrozenSlate
         self.assertNotIn("qrel", FrozenSlate.__dataclass_fields__)
         self.assertNotIn("qrels", FrozenSlate.__dataclass_fields__)
         self.assertNotIn("label", FrozenSlate.__dataclass_fields__)

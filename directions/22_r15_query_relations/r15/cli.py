@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r15.config import (
+from r15.config import (
     A0B_HYPOTHESIS,
     A0B_ANCHOR_SEED,
     A0_HYPOTHESIS,
@@ -73,27 +73,27 @@ def cmd_status(_ns):
 
 
 def cmd_a0(ns):
-    from opera.r15.a0 import run_a0
+    from r15.a0 import run_a0
     run_a0(r15_from_args(ns))
 
 
 def cmd_a0_analyze(ns):
-    from opera.r15.analyze import analyze_a0
+    from r15.analyze import analyze_a0
     analyze_a0(r15_from_args(ns))
 
 
 def cmd_a0_meaning(ns):
-    from opera.r15.meaning import run_meaning
+    from r15.meaning import run_meaning
     run_meaning(r15_from_args(ns))
 
 
 def cmd_a0b(ns):
-    from opera.r15.a0b import run_a0b
+    from r15.a0b import run_a0b
     run_a0b(r15_from_args(ns))
 
 
 def cmd_a0b_analyze(ns):
-    from opera.r15.analyze_a0b import analyze_a0b
+    from r15.analyze_a0b import analyze_a0b
     analyze_a0b(r15_from_args(ns))
 
 
@@ -105,7 +105,7 @@ def cmd_b1(_ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r15", description="R15 OPERA A0/A0b")
+    ap = argparse.ArgumentParser(prog="r15", description="R15 OPERA A0/A0b")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="R15 claim boundary")
     p = sub.add_parser("a0", help="Original geometry diagnostic (closed)")

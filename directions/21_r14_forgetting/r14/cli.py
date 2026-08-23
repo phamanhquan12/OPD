@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r14.config import (
+from r14.config import (
     A0_HYPOTHESIS,
     FHAT_MEDIAN_GO,
     FHAT_MEDIAN_KILL,
@@ -39,19 +39,19 @@ def cmd_status(_ns):
 
 
 def cmd_a0(ns):
-    from opera.r14.a0 import run_a0
+    from r14.a0 import run_a0
     cfg = r14_from_args(ns)
     seeds = (ns.cell_seed,) if getattr(ns, "cell_seed", None) else None
     run_a0(cfg, seeds=seeds)
 
 
 def cmd_a0_analyze(ns):
-    from opera.r14.analyze import analyze_a0
+    from r14.analyze import analyze_a0
     analyze_a0(r14_from_args(ns))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r14", description="R14 TSR-OPD A0 forgetting matrix")
+    ap = argparse.ArgumentParser(prog="r14", description="R14 TSR-OPD A0 forgetting matrix")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="R14 claim boundary")
     p = sub.add_parser("a0", help="Top32 forgetting matrix, 3 seeds, no replay")

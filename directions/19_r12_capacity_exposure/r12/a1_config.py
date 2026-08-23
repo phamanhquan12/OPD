@@ -11,7 +11,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from opera.v12.config import (
+from v12.config import (
     GRAD_CLIP,
     K_DEFAULT,
     LR,

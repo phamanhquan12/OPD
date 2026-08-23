@@ -7,15 +7,15 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r1.factorize import factorized_oracle
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12 as _r2_as_v12
-from opera.r2.decompose import _try_load_r1_block
-from opera.r2.mask import topk_mask
-from opera.v12.index import load_index
-from opera.r5.config import K_SWEEP_DEFAULT, R5Config
-from opera.r5.oracle import dense_query_ridge, dense_query_truncated, masked_query_ridge, masked_query_truncated
+from r1.factorize import factorized_oracle
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12 as _r2_as_v12
+from r2.decompose import _try_load_r1_block
+from r2.mask import topk_mask
+from v12.index import load_index
+from r5.config import K_SWEEP_DEFAULT, R5Config
+from r5.oracle import dense_query_ridge, dense_query_truncated, masked_query_ridge, masked_query_truncated
 
 # R4 C_student at 1000 steps (Top-10 headroom vs θ0). K=32@5000 in the same dict.
 R4_C_STUDENT_1000 = {8: -0.010, 16: -0.009, 32: -0.009, 64: -0.006, 128: -0.005, 256: -0.004}

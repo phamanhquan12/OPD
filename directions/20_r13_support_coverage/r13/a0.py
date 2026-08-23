@@ -15,10 +15,10 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r12.a1_config import A1Config, PROTOCOL_CLAIM, STUDENTS, TEACHERS, Taus
-from opera.r12.exposure import nested_stages
-from opera.r12.v12wrap import v12_cfg
-from opera.r13.config import (
+from r12.a1_config import A1Config, PROTOCOL_CLAIM, STUDENTS, TEACHERS, Taus
+from r12.exposure import nested_stages
+from r12.v12wrap import v12_cfg
+from r13.config import (
     COV_GAP_MIN,
     ETA_MIN,
     I32_MEAN_MIN,
@@ -31,7 +31,7 @@ from opera.r13.config import (
     STUDENT_KEY,
     TEACHER_KEY,
 )
-from opera.r13.metrics import (
+from r13.metrics import (
     eta,
     mass_outside_top,
     pair_inversion_rate,
@@ -42,7 +42,7 @@ from opera.r13.metrics import (
     teacher_given_student_bins,
     teacher_recall,
 )
-from opera.r13.select import (
+from r13.select import (
     qrng,
     random_indices,
     rank_band_indices,
@@ -50,15 +50,15 @@ from opera.r13.select import (
     teacher_stratified_indices,
     topk_indices,
 )
-from opera.v12.data import load_corpus_texts, load_eval_qrels, load_partition
-from opera.v12.index import index_paths, load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.trecdl import ensure_trecdl
+from v12.data import load_corpus_texts, load_eval_qrels, load_partition
+from v12.index import index_paths, load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.trecdl import ensure_trecdl
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year  # noqa: E402
 
 ARMS = ("top32", "random32", "rank32", "sc", "oracle")

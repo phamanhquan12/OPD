@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r12.a1_config import (
+from r12.a1_config import (
     D_HIGH,
     D_LOW,
     FIT_N,
@@ -27,9 +27,9 @@ from opera.r12.a1_config import (
     Taus,
     cell_id,
 )
-from opera.r12.eval_a1 import eval_student, eval_trec, save_eval
-from opera.r12.exposure import nested_stages, slate_hash
-from opera.r12.metrics_a1 import (
+from r12.eval_a1 import eval_student, eval_trec, save_eval
+from r12.exposure import nested_stages, slate_hash
+from r12.metrics_a1 import (
     kappa_query_emb,
     kendall_like,
     novelty,
@@ -37,19 +37,19 @@ from opera.r12.metrics_a1 import (
     slate_dist_stats,
     softmax_entropy_np,
 )
-from opera.r12.v12wrap import v12_cfg
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import pack_slates
-from opera.v12.index import load_index
-from opera.v12.routability import reverse_kl
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.trecdl import ensure_trecdl
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from r12.v12wrap import v12_cfg
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import pack_slates
+from v12.index import load_index
+from v12.routability import reverse_kl
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.trecdl import ensure_trecdl
+from v12.virtual_optim import clip_grads_, make_adamw
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year  # noqa: E402
 
 

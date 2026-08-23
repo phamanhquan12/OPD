@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from opera.r10.metrics import auprc, auroc, brier
+from r10.metrics import auprc, auroc, brier
 
 
 def wilson_interval(k: np.ndarray, n: int, z: float = 1.96) -> tuple[np.ndarray, np.ndarray]:

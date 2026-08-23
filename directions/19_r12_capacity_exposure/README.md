@@ -27,14 +27,14 @@ Data: same MS MARCO 8.8M + TREC DL 19/20. K=32. τ_S≈0.0131, τ_T≈0.674.
 Hugging Face + ir-datasets/NIST (no files in git):
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
 export V12_ROOT=/path/to/drive/OPD/v12   # corpus, index, teacher cache
-python -m opera.v12 prepare-data --root $V12_ROOT
-python -m opera.v12 build-index --root $V12_ROOT
-python -m opera.v12 calibrate --root $V12_ROOT
+python -m v12 prepare-data --root $V12_ROOT
+python -m v12 build-index --root $V12_ROOT
+python -m v12 calibrate --root $V12_ROOT
 ```
 
-`prepare-data` pulls BeIR/msmarco via `opera/code/prep_data.py`. TREC DL files are fetched by `opera/v12/trecdl.py` (Azure query TSVs + ir-datasets qrel mirrors). Models download through `sentence-transformers` / `transformers` into `$HF_HOME`.
+`prepare-data` pulls BeIR/msmarco via `scripts/code/prep_data.py`. TREC DL files are fetched by `v12/trecdl.py` (Azure query TSVs + ir-datasets qrel mirrors). Models download through `sentence-transformers` / `transformers` into `$HF_HOME`.
 
 A0 needs no MS MARCO (synthetic). A1 needs BGE indexes (small/base/large).
 
@@ -42,10 +42,10 @@ A0 needs no MS MARCO (synthetic). A1 needs BGE indexes (small/base/large).
 
 ```bash
 # A0 synthetic
-python -m opera.r12 a0 --root $R12_ROOT
+python -m r12 a0 --root $R12_ROOT
 
 # A1 real BGE × MiniLM (24 valid cells). Do not rerun the τ-swapped 54-cell grid.
-python -m opera.r12 a1 --root $R12_ROOT --v12-root $V12_ROOT
+python -m r12 a1 --root $R12_ROOT --v12-root $V12_ROOT
 ```
 
 
@@ -57,19 +57,19 @@ Toy: T* tracks matched prefix (S=8 prefers T8 over T16). Real: I_ST≈0; small B
 
 - `r12/` — code unique to this direction
 - `colab/` — Colab launchers (if present)
-- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/opera/`](../_shared/README.md).
+- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/scripts/`](../_shared/README.md).
 
 
 ## Notes
 
 Stop choosing MiniLM layer count by student size. Do not launch 54 cells or shared-tower refresh for this claim.
 
-To use the shared runtime (corpus prep / index / `opera.v12`):
+To use the shared runtime (corpus prep / index / `v12`):
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 This folder’s unique sources are the top-level package directories listed above
-(not a second copy of `opera/v12` or `opera/code`). Colab scripts still expect
+(not a second copy of `v12` or `scripts/code`). Colab scripts still expect
 the original workspace (`On-Policy-Distill/opera`).

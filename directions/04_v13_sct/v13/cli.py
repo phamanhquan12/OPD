@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.v13.config import add_common_args, config_from_args
-from opera.v13.theory import all_propositions
+from v13.config import add_common_args, config_from_args
+from v13.theory import all_propositions
 
 
 def _cfg(ns):
@@ -14,7 +14,7 @@ def _cfg(ns):
 
 
 def cmd_test_solver(ns):
-    from opera.v13.tests.test_solver import run_all
+    from v13.tests.test_solver import run_all
     run_all()
 
 
@@ -25,7 +25,7 @@ def cmd_test_theory(ns):
 
 
 def cmd_diagnose_spectrum(ns):
-    from opera.v13.diagnose import run_stage_a
+    from v13.diagnose import run_stage_a
     cfg = _cfg(ns)
     cfg.ensure_dirs()
     cap = getattr(ns, "max_episodes", None) or None
@@ -67,7 +67,7 @@ def cmd_status(ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.v13", description="SCT-OPD / V13")
+    ap = argparse.ArgumentParser(prog="v13", description="SCT-OPD / V13")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

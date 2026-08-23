@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r2.config import add_common_args, config_from_args, K_SWEEP_DEFAULT, R_SWEEP_DEFAULT
+from r2.config import add_common_args, config_from_args, K_SWEEP_DEFAULT, R_SWEEP_DEFAULT
 
 
 def cmd_status(ns):
@@ -25,7 +25,7 @@ def cmd_status(ns):
 
 
 def cmd_decompose(ns):
-    from opera.r2.decompose import run_decompose
+    from r2.decompose import run_decompose
     cfg = config_from_args(ns)
     ranks = tuple(int(x) for x in ns.ranks.split(",")) if ns.ranks else R_SWEEP_DEFAULT
     ks = tuple(int(x) for x in ns.ks.split(",")) if ns.ks else K_SWEEP_DEFAULT
@@ -33,7 +33,7 @@ def cmd_decompose(ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r2", description="R2 identifiability audit")
+    ap = argparse.ArgumentParser(prog="r2", description="R2 identifiability audit")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

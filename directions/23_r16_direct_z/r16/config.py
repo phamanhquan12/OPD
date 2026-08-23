@@ -12,8 +12,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from opera.r12.a1_config import add_a1_args, default_r12_root, default_v12_root
-from opera.r13.config import SEED, STUDENT_KEY, TEACHER_KEY, default_r13_root
+from r12.a1_config import add_a1_args, default_r12_root, default_v12_root
+from r13.config import SEED, STUDENT_KEY, TEACHER_KEY, default_r13_root
 
 METHOD_NAME = "Direct-z"
 METHOD_LONG = "Direct Query-Space Oracle"

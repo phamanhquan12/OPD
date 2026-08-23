@@ -13,10 +13,10 @@ import torch
 import torch.nn.functional as F
 from sentence_transformers import SentenceTransformer
 
-from opera.v12._opera_code import ensure_opera_code
-from opera.v12.config import V12Config
+from v12._code_path import ensure_shared_code
+from v12.config import V12Config
 
-ensure_opera_code()
+ensure_shared_code()
 from encode import PROMPTS  # noqa: E402
 
 

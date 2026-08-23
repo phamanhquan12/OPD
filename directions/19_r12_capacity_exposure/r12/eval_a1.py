@@ -7,17 +7,17 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r12.metrics_a1 import binary_ndcg, mrr_binary, recall_binary
-from opera.v12.config import V12Config
-from opera.v12.data import load_msmarco_dev
-from opera.v12.evaluate import torch_from
-from opera.v12.index import FrozenIndex
-from opera.v12.student import QueryEncoder
-from opera.v12.trecdl import ensure_trecdl
+from r12.metrics_a1 import binary_ndcg, mrr_binary, recall_binary
+from v12.config import V12Config
+from v12.data import load_msmarco_dev
+from v12.evaluate import torch_from
+from v12.index import FrozenIndex
+from v12.student import QueryEncoder
+from v12.trecdl import ensure_trecdl
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year, ndcg10_manual  # noqa: E402
 
 

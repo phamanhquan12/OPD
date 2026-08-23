@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import torch
 
-from opera.v13.cone import RankingRegion
+from v13.cone import RankingRegion
 
 
 def _hinge_grad_delta(

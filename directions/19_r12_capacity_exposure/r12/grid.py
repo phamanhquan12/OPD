@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from opera.r12.a1_config import STUDENTS, TEACHERS, A1Config
-from opera.r12.v12wrap import v12_cfg
-from opera.v12.index import build_index
-from opera.v12.student import make_student
+from r12.a1_config import STUDENTS, TEACHERS, A1Config
+from r12.v12wrap import v12_cfg
+from v12.index import build_index
+from v12.student import make_student
 
 
 def run_indexes(a1: A1Config, which: str = "all") -> None:

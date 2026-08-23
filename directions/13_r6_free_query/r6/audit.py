@@ -8,15 +8,15 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12 as _r2_as_v12
-from opera.r2.decompose import _try_load_r1_block
-from opera.r6.config import K_SWEEP_DEFAULT, R6Config
-from opera.r6.optimize import fit_free_query
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.train import load_taus
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12 as _r2_as_v12
+from r2.decompose import _try_load_r1_block
+from r6.config import K_SWEEP_DEFAULT, R6Config
+from r6.optimize import fit_free_query
+from v12.index import load_index
+from v12.student import make_student
+from v12.train import load_taus
 
 # R4/R5 block numbers (Top-10 C vs θ0). Neural student is not retrained here.
 R5_C_FREE = 0.957

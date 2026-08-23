@@ -17,7 +17,7 @@ from dataclasses import dataclass
 import torch
 import torch.nn.functional as F
 
-from opera.v12.student import QueryEncoder
+from v12.student import QueryEncoder
 
 
 def _trainable(student: QueryEncoder, scope: str = "last2") -> list[torch.nn.Parameter]:

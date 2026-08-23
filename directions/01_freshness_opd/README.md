@@ -41,7 +41,7 @@ PYTHONPATH=src python scripts/run_factorial.py --config <frozen_factorial_config
 PYTHONPATH=src python scripts/analyze_factorial.py --input <results>
 ```
 
-OPERA freshness vs stale arms (later Tensara/BEIR loop) live under `opera_code/`.
+OPERA freshness vs stale arms (later Tensara/BEIR loop) live under `beir_helpers/`.
 
 
 ## Evaluation
@@ -53,20 +53,11 @@ nDCG@10 primary; Recall@100 / MRR@10 secondary. Macro Δ_fresh = +0.00548, 95% C
 - `src/candidate_opd/` — dataset loaders, encoders, factorial analysis, metrics
 - `scripts/` — download, run, analyze, freeze-manifest
 - `docs/` — preregistration and conclusions
-- `opera_code/` — OPERA train/eval helpers used in the same lab
+- `beir_helpers/` — OPERA train/eval helpers used in the same lab
 
 
 ## Notes
 
 Cannot claim freshness as the method. Effect too small / uncertain.
 
-To import `opera.*` from this folder:
-
-```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
-```
-
-Colab launchers under `colab/` were written for the original workspace
-(`/mnt/d/OPD` + package `On-Policy-Distill/opera`). They still work from that
-layout. From this snapshot, prefer `python -m opera.<pkg> ...` with `PYTHONPATH`
-set as above.
+This folder does not use `v12`. Run the factorial scripts with `PYTHONPATH=src` as above. Older BEIR helpers are in `beir_helpers/`.

@@ -1,6 +1,6 @@
 # What we tried, in plain language
 
-**Other agents:** Cursor canvases are IDE-only. Read [`canvas_notes/README.md`](canvas_notes/README.md) (or [`AGENTS.md`](AGENTS.md)) for the same numbers and locks in markdown. Per-direction code (data prep, models, train, eval) is in [`directions/`](directions/README.md).
+**Other agents:** Cursor canvases are IDE-only. Read [`canvas_notes/README.md`](canvas_notes/README.md) (or [`AGENTS.md`](AGENTS.md)) for the same numbers and locks in markdown. Per-direction code (data prep, models, train, eval) is in [`directions/`](directions/README.md); run a clone from [`directions/REPRODUCE.md`](directions/REPRODUCE.md).
 
 This note explains every proposal we actually ran. No code. The goal throughout was the same:
 

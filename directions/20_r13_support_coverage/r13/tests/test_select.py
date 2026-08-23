@@ -7,8 +7,8 @@ import unittest
 
 import numpy as np
 
-from opera.r13.metrics import eight_bin_entropy, eta, sigir_diversity, softmax
-from opera.r13.select import (
+from r13.metrics import eight_bin_entropy, eta, sigir_diversity, softmax
+from r13.select import (
     head_random_indices,
     minmax,
     qrng,
@@ -93,7 +93,7 @@ class SelectTests(unittest.TestCase):
         self.assertAlmostEqual(eta(0.0, 0.0, 1.0), 0.0)
 
     def test_cross_yield_inversions(self):
-        from opera.r13.metrics import cross_boundary_yield
+        from r13.metrics import cross_boundary_yield
         r = np.array([0, 1, 40, 80])
         t = np.array([0.0, 0.1, 2.0, -1.0])
         y = cross_boundary_yield(r, t, cut=32)
@@ -102,7 +102,7 @@ class SelectTests(unittest.TestCase):
         self.assertEqual(y["N_cross_inv"], 2)
 
     def test_cross_yield_top32_empty_tail(self):
-        from opera.r13.metrics import cross_boundary_yield
+        from r13.metrics import cross_boundary_yield
         r = np.arange(32)
         t = np.linspace(1.0, 0.0, 32)
         y = cross_boundary_yield(r, t, cut=32)

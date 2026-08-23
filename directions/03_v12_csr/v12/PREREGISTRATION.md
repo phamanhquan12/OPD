@@ -297,7 +297,7 @@ Never use dropout-noisy embeddings for candidate retrieval.
 
 ## 11. Virtual AdamW gate
 
-H1 data collection is illegal until `python -m opera.v12 test-virtual-adamw`
+H1 data collection is illegal until `python -m v12 test-virtual-adamw`
 passes at atol \(10^{-5}\) on the Linear oracle. The clone path is the
 reference; the functional path is what training uses. `deepcopy` of MiniLM
 every step is forbidden in the deployed loop.

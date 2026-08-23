@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r12.a1_config import (
+from r12.a1_config import (
     D_HIGH,
     FIT_N,
     PROTOCOL,
@@ -19,13 +19,13 @@ from opera.r12.a1_config import (
     TEACHERS,
     A1Config,
 )
-from opera.r12.exposure import nested_stages
-from opera.r12.metrics_a1 import slate_dist_stats
-from opera.r12.train_a1 import fingerprint, load_taus, preflight_or_die, train_on_bank
-from opera.r12.v12wrap import v12_cfg
-from opera.r13.config import R13Config, STUDENT_KEY, TEACHER_KEY
-from opera.r13.metrics import json_clean
-from opera.r13.train_b1 import (
+from r12.exposure import nested_stages
+from r12.metrics_a1 import slate_dist_stats
+from r12.train_a1 import fingerprint, load_taus, preflight_or_die, train_on_bank
+from r12.v12wrap import v12_cfg
+from r13.config import R13Config, STUDENT_KEY, TEACHER_KEY
+from r13.metrics import json_clean
+from r13.train_b1 import (
     _bank_kl,
     _student_scores,
     collect_arm_bank,
@@ -33,7 +33,7 @@ from opera.r13.train_b1 import (
     ensure_local_teacher_cache,
     persist_local_teacher_cache,
 )
-from opera.r14.config import (
+from r14.config import (
     A0_D_ON,
     A0_HYPOTHESIS,
     A0_SEEDS,
@@ -43,7 +43,7 @@ from opera.r14.config import (
     R14Config,
     cell_id,
 )
-from opera.r14.metrics import (
+from r14.metrics import (
     correction_mask,
     correction_retained,
     f_agree,
@@ -51,11 +51,11 @@ from opera.r14.metrics import (
     jaccard_and_overlap,
     pair_agreement,
 )
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.index import index_paths, load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.virtual_optim import make_adamw
+from v12.data import load_corpus_texts, load_partition
+from v12.index import index_paths, load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.virtual_optim import make_adamw
 
 RETRIEVE_BS = 16
 

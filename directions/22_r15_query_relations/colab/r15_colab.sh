@@ -7,7 +7,8 @@
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 
@@ -40,7 +41,7 @@ if [[ "${ACTION}" == "a0" || "${ACTION}" == "status" || "${ACTION}" == "a0-analy
   if [[ "${ACTION}" == "a0" || "${ACTION}" == "a0b" ]] && [[ "${2:-}" == "smoke" ]]; then
     extra+=(--smoke)
   fi
-  python3 "${ROOT_DIR}/scripts/build_r15_colab.py" --out "/tmp/_gen_r15.py" \
+  python3 "${HERE}/build_r15_colab.py" --out "/tmp/_gen_r15.py" \
     --action "${ACTION}" "${extra[@]+"${extra[@]}"}"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r15-${ACTION}-$(date -u +%Y%m%dT%H%M%SZ).txt"
   timeout=7200

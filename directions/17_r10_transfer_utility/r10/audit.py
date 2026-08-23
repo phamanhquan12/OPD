@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r10.collect import (
+from r10.collect import (
     FEATURE_NAMES,
     as_v12,
     collect_ckpt,
@@ -17,7 +17,7 @@ from opera.r10.collect import (
     save_pairs,
     split_utility_queries,
 )
-from opera.r10.config import (
+from r10.config import (
     AUROC_GO,
     DELTA_VS_BASELINE,
     DELTA_VS_SOURCE,
@@ -25,7 +25,7 @@ from opera.r10.config import (
     SPEARMAN_GO,
     SPEARMAN_MARGINAL,
 )
-from opera.r10.critic import (
+from r10.critic import (
     apply_std,
     best_scalar,
     eval_predictor,
@@ -38,7 +38,7 @@ from opera.r10.critic import (
     src_design,
     standardize_fit,
 )
-from opera.v12.data import load_partition
+from v12.data import load_partition
 
 
 def _jsonable(x):

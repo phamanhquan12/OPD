@@ -1,4 +1,4 @@
-"""Fetch TREC DL 2019/2020 files without modifying opera/code/eval_trecdl.py.
+"""Fetch TREC DL 2019/2020 files without modifying scripts/code/eval_trecdl.py.
 
 NIST often returns HTTP 403 to Colab's default urllib User-Agent. Query TSVs
 come from Azure; graded qrels use NIST first, then the ir-datasets mirror of
@@ -12,9 +12,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS  # noqa: E402
 
 UA = "Mozilla/5.0 (compatible; CSR-OPD-v12; research download)"

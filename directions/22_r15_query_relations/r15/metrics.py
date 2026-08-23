@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from opera.r13.metrics import spearman
+from r13.metrics import spearman
 
 
 def row_zscore(x: np.ndarray, eps: float = 1e-8) -> np.ndarray:

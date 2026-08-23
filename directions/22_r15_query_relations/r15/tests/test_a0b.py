@@ -6,8 +6,8 @@ import unittest
 
 import numpy as np
 
-from opera.r15.analyze_a0b import decide_a0b
-from opera.r15.metrics import (
+from r15.analyze_a0b import decide_a0b
+from r15.metrics import (
     cosine_gram,
     decile_contrast,
     nn_overlap_at_k,

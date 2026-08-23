@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from opera.r1.factorize import row_center
+from r1.factorize import row_center
 
 
 def masked_rank_softimpute(

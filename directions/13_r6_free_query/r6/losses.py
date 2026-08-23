@@ -8,7 +8,7 @@ from __future__ import annotations
 import torch
 import torch.nn.functional as F
 
-from opera.v12.routability import reverse_kl
+from v12.routability import reverse_kl
 
 
 def forward_kl(

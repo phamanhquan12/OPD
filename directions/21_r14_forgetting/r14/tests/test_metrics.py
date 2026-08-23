@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from opera.r14.metrics import (
+from r14.metrics import (
     correction_mask,
     correction_retained,
     f_hat,

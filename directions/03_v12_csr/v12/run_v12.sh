@@ -8,4 +8,4 @@ export PYTHONIOENCODING=utf-8
 V12_ROOT="${V12_ROOT:-$ROOT/v12_work}"
 export V12_ROOT
 cd "$ROOT"
-exec python -m opera.v12 "$@"
+exec python -m v12 "$@"

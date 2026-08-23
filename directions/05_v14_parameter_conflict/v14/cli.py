@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.v14.config import add_common_args, config_from_args
+from v14.config import add_common_args, config_from_args
 
 
 def _cfg(ns):
@@ -22,7 +22,7 @@ def cmd_status(ns):
 
 
 def cmd_diagnose(ns):
-    from opera.v14.diagnose import run_stage_a
+    from v14.diagnose import run_stage_a
     cfg = _cfg(ns)
     cfg.ensure_dirs()
     cap = getattr(ns, "max_episodes", None) or None
@@ -31,7 +31,7 @@ def cmd_diagnose(ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.v14", description="V14 realizability diagnostics")
+    ap = argparse.ArgumentParser(prog="v14", description="V14 realizability diagnostics")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

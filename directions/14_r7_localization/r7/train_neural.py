@@ -9,21 +9,21 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r4.train_k import n_for_k
-from opera.r6.losses import loss_mean
-from opera.r7.config import R7Config
-from opera.v12.config import (
+from r4.train_k import n_for_k
+from r6.losses import loss_mean
+from r7.config import R7Config
+from v12.config import (
     BATCH_QUERIES,
     SPLIT_A,
     SPLIT_B,
     V12Config,
 )
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import pack_slates, slate_diagnostics, train_scores
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.train import (
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import pack_slates, slate_diagnostics, train_scores
+from v12.index import load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.train import (
     append_csv,
     load_checkpoint,
     load_taus,
@@ -31,7 +31,7 @@ from opera.v12.train import (
     save_checkpoint,
     write_budget,
 )
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from v12.virtual_optim import clip_grads_, make_adamw
 
 
 def neural_tag(loss_name: str, k: int, seed: int) -> str:

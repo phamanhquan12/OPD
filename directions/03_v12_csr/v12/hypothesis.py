@@ -14,8 +14,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from opera.v12._opera_code import ensure_opera_code
-from opera.v12.config import (
+from v12._code_path import ensure_shared_code
+from v12.config import (
     ENTROPY_FRAC,
     H1_EARLY_STEP,
     H1_EPISODES_PER_CKPT,
@@ -32,8 +32,8 @@ from opera.v12.config import (
     HEADROOM_LCB_MIN,
     V12Config,
 )
-from opera.v12.data import load_eval_qrels, load_corpus_texts, load_partition
-from opera.v12.engine import (
+from v12.data import load_eval_qrels, load_corpus_texts, load_partition
+from v12.engine import (
     eval_scores,
     opd_loss,
     pack_slates,
@@ -41,15 +41,15 @@ from opera.v12.engine import (
     slate_diagnostics,
     virtual_branch,
 )
-from opera.v12.evaluate import binary_ndcg
-from opera.v12.index import load_index
-from opera.v12.routability import pair_corrections, prop4_resolved, reverse_crossings
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.train import load_checkpoint, load_taus
-from opera.v12.virtual_optim import make_adamw
+from v12.evaluate import binary_ndcg
+from v12.index import load_index
+from v12.routability import pair_corrections, prop4_resolved, reverse_crossings
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.train import load_checkpoint, load_taus
+from v12.virtual_optim import make_adamw
 
-ensure_opera_code()
+ensure_shared_code()
 from a0 import calibrate_tau  # noqa: E402
 
 
@@ -252,9 +252,9 @@ def analyze_h1(paths: list[Path], seed: int = 13) -> dict:
 
 
 def collect_h2(cfg: V12Config, ckpt: Path | None, n_episodes: int, tag: str) -> Path:
-    from opera.v12.engine import train_scores
-    from opera.v12.routability import boundary_utility, rho_cross
-    from opera.v12.virtual_optim import apply_params_, functional_step_from_live, restore_params_
+    from v12.engine import train_scores
+    from v12.routability import boundary_utility, rho_cross
+    from v12.virtual_optim import apply_params_, functional_step_from_live, restore_params_
 
     tau_t, tau_s = load_taus(cfg)
     student, opt, step = _load_student_at_ckpt(cfg, ckpt)

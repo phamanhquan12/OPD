@@ -8,8 +8,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from opera.r12.a1_config import D_LOW, PROTOCOL_CLAIM, A1Config
-from opera.r12.train_a1 import run_cell
+from r12.a1_config import D_LOW, PROTOCOL_CLAIM, A1Config
+from r12.train_a1 import run_cell
 
 PILOT = (
     ("small", "L4"),

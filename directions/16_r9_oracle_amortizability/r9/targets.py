@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from opera.r2.mask import topk_mask
-from opera.r5.oracle import dense_query_truncated, masked_query_truncated
+from r2.mask import topk_mask
+from r5.oracle import dense_query_truncated, masked_query_truncated
 
 
 def query_vectors_from_scores(That: np.ndarray, V0: np.ndarray, rel_tol: float) -> np.ndarray:

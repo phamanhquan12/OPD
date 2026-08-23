@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12 as _r2_as_v12
-from opera.r2.decompose import _try_load_r1_block
-from opera.r6.optimize import fit_free_query
-from opera.r8.config import K_SWEEP_DEFAULT, R8Config
-from opera.r8.subspace import (
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12 as _r2_as_v12
+from r2.decompose import _try_load_r1_block
+from r6.optimize import fit_free_query
+from r8.config import K_SWEEP_DEFAULT, R8Config
+from r8.subspace import (
     center_rows,
     min_change_from_z0,
     min_norm_from_zero,
@@ -26,9 +26,9 @@ from opera.r8.subspace import (
     unit_rows,
     unsupported_fraction,
 )
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.train import load_taus
+from v12.index import load_index
+from v12.student import make_student
+from v12.train import load_taus
 
 R5_C_FIXED_DOC = 0.703
 R5_C_AVAILABLE_FIXED = {32: 0.226, 64: 0.427, 128: 0.621, 256: 0.700}

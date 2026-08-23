@@ -6,7 +6,7 @@ import numpy as np
 import torch
 import torch.nn as nn
 
-from opera.r10.metrics import (
+from r10.metrics import (
     best_auroc,
     gaussian_harm_prob,
     harm_pack,

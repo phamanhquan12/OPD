@@ -15,10 +15,10 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.v12._opera_code import ensure_opera_code
-from opera.v12.config import V12Config, slug
+from v12._code_path import ensure_shared_code
+from v12.config import V12Config, slug
 
-ensure_opera_code()
+ensure_shared_code()
 from ce_score import Reranker  # noqa: E402
 
 

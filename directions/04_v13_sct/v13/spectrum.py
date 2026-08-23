@@ -11,7 +11,7 @@ from typing import Iterable
 
 import torch
 
-from opera.v13.config import SPECTRUM_RANKS
+from v13.config import SPECTRUM_RANKS
 
 
 def singular_spectrum(delta: torch.Tensor) -> torch.Tensor:

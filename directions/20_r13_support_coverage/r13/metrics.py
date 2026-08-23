@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from opera.r13.select import minmax
+from r13.select import minmax
 
 
 def softmax(x: np.ndarray, tau: float) -> np.ndarray:

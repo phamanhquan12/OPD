@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from opera.r12.a1_config import D_HIGH, D_LOW, N_STAGES, STEPS
+from r12.a1_config import D_HIGH, D_LOW, N_STAGES, STEPS
 
 
 @dataclass

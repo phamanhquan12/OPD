@@ -5,33 +5,30 @@ from __future__ import annotations
 
 import argparse
 import base64
-import io
-import tarfile
+import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-OPD = ROOT / "On-Policy-Distill"
+
+_DIRECTIONS = Path(__file__).resolve().parents[2]
+_SHARED = _DIRECTIONS / "_shared"
+if str(_SHARED) not in sys.path:
+    sys.path.insert(0, str(_SHARED))
+from colab_payload import build_payload as _snapshot_payload
+
+PKGS = ('v12', 'v13', 'v14', 'qopd', 'v16')
 CODE_FILES = (
-    "encode.py", "a0.py", "ce_score.py", "prep_data.py", "prep_train.py", "eval_trecdl.py",
+    "encode.py",
+    "a0.py",
+    "ce_score.py",
+    "prep_data.py",
+    "prep_train.py",
+    "eval_trecdl.py",
 )
-PLACEHOLDER = "@@PAYLOAD_B64@@"
 
 
 def build_payload() -> bytes:
-    buf = io.BytesIO()
-    with tarfile.open(fileobj=buf, mode="w:gz") as tar:
-        tar.add(OPD / "opera" / "__init__.py", arcname="opera/__init__.py")
-        for pkg in ("v12", "v13", "v14", "v15", "v16"):
-            base = OPD / "opera" / pkg
-            for p in sorted(base.rglob("*")):
-                if p.name.startswith(".") or "__pycache__" in p.parts:
-                    continue
-                if p.is_file() and p.suffix in {".py", ".md", ".sh"}:
-                    tar.add(p, arcname=p.relative_to(OPD).as_posix())
-        code = OPD / "opera" / "code"
-        for name in CODE_FILES:
-            tar.add(code / name, arcname=f"opera/code/{name}")
-    return buf.getvalue()
+    return _snapshot_payload(PKGS, CODE_FILES)
+
 
 
 RUNNER = r'''
@@ -62,7 +59,7 @@ def unpack() -> None:
         except TypeError:
             tar.extractall(SRC)
     drop = [n for n in list(sys.modules)
-            if n == "opera" or n.startswith("opera.")
+            if n.split('.', 1)[0] in {'r14', 'qopd', 'r11', 'v14', 'r8', 'r2', 'r16', 'r12', 'v13', 'r6', 'r10', 'r7', 'r13', 'r5', 'r9', 'r3', 'r4', 'v12', 'r15', 'v16', 'r1'}
             or n in {"eval_trecdl", "prep_data", "prep_train", "encode", "a0", "ce_score"}]
     for name in drop:
         del sys.modules[name]
@@ -108,10 +105,10 @@ def main() -> None:
     index_device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"[v16-colab] hot ready; V15 closed. V16-A = transport variance only.", flush=True)
 
-    from opera.v16.cli import main as v16main
+    from v16.cli import main as v16main
 
     def run(args):
-        print("[v16-colab] python -m opera.v16 " + " ".join(args), flush=True)
+        print("[v16-colab] python -m v16 " + " ".join(args), flush=True)
         try:
             v16main(args)
         except SystemExit as exc:

@@ -2,12 +2,13 @@
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 
 if [[ "${ACTION}" == "audit" || "${ACTION}" == "r5" ]]; then
-  python3 "${ROOT_DIR}/scripts/build_r5_colab.py" --out "/tmp/_gen_r5_audit.py"
+  python3 "${HERE}/build_r5_colab.py" --out "/tmp/_gen_r5_audit.py"
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r5-$(date -u +%Y%m%dT%H%M%SZ).txt"
   echo "Executing R5 on ${COLAB_SESSION_NAME}; log=${log}"

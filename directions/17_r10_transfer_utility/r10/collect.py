@@ -9,28 +9,28 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from opera.r10.config import PACK_CHUNK, R10Config
-from opera.v12.config import V12Config
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import (
+from r10.config import PACK_CHUNK, R10Config
+from v12.config import V12Config
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import (
     SlatePack,
     eval_scores,
     opd_loss,
     pack_slates,
     train_scores,
 )
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.v12.routability import (
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from v12.routability import (
     FrozenSlate,
     boundary_utility,
     reverse_kl,
     score_margin,
     softmax_entropy,
 )
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.train import load_taus
-from opera.v12.virtual_optim import apply_params_, functional_step_from_live, restore_params_
+from v12.teacher_cache import make_teacher
+from v12.train import load_taus
+from v12.virtual_optim import apply_params_, functional_step_from_live, restore_params_
 
 FEATURE_NAMES = (
     "h_teacher",

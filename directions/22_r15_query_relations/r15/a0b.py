@@ -11,11 +11,11 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from opera.r12.a1_config import A1Config, PROTOCOL_CLAIM
-from opera.r12.train_a1 import load_taus
-from opera.r13.metrics import json_clean
-from opera.r13.train_b1 import ensure_local_teacher_cache, persist_local_teacher_cache
-from opera.r15.a0 import (
+from r12.a1_config import A1Config, PROTOCOL_CLAIM
+from r12.train_a1 import load_taus
+from r13.metrics import json_clean
+from r13.train_b1 import ensure_local_teacher_cache, persist_local_teacher_cache
+from r15.a0 import (
     diagnostic_queries,
     encode_Z,
     retrieve,
@@ -23,8 +23,8 @@ from opera.r15.a0 import (
     score_shared,
     v12_for_a0,
 )
-from opera.r15.analyze_a0b import decide_a0b
-from opera.r15.config import (
+from r15.analyze_a0b import decide_a0b
+from r15.config import (
     A0B_ANCHOR_SEED,
     A0B_HYPOTHESIS,
     DECILE,
@@ -39,7 +39,7 @@ from opera.r15.config import (
     TEACHER_KEY,
     R15Config,
 )
-from opera.r15.metrics import (
+from r15.metrics import (
     bootstrap_decile_delta,
     bootstrap_triu_spearman,
     column_shuffle_null,
@@ -51,10 +51,10 @@ from opera.r15.metrics import (
     summarize_offdiag,
     triu_spearman,
 )
-from opera.v12.data import load_corpus_texts
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
+from v12.data import load_corpus_texts
+from v12.index import load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
 
 RETRIEVE_BS = 16
 

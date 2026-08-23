@@ -9,25 +9,25 @@ import numpy as np
 import pandas as pd
 import torch
 
-from opera.v12.config import V12Config, H1_EARLY_STEP, H1_LATE_STEP, H1_MID_STEP
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import (
+from v12.config import V12Config, H1_EARLY_STEP, H1_LATE_STEP, H1_MID_STEP
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import (
     eval_scores,
     opd_loss,
     pack_slates,
     train_scores,
 )
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.v12.routability import boundary_utility, rho_cross
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.train import load_taus
-from opera.v12.virtual_optim import (
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from v12.routability import boundary_utility, rho_cross
+from v12.teacher_cache import make_teacher
+from v12.train import load_taus
+from v12.virtual_optim import (
     apply_params_,
     functional_step_from_live,
     restore_params_,
 )
-from opera.v16.config import V16Config
+from v16.config import V16Config
 
 
 def _as_v12(cfg: V16Config) -> V12Config:

@@ -6,7 +6,7 @@ import json
 
 import numpy as np
 
-from opera.r13.config import (
+from r13.config import (
     B1_ARMS,
     B1_HYPOTHESIS,
     B1_SEEDS,
@@ -16,8 +16,8 @@ from opera.r13.config import (
     RANK_WIN,
     R13Config,
 )
-from opera.r13.metrics import json_clean
-from opera.r13.train_b1 import cell_id
+from r13.metrics import json_clean
+from r13.train_b1 import cell_id
 
 
 def load_cell(cfg: R13Config, arm: str, seed: int) -> dict | None:

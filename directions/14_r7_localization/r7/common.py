@@ -6,13 +6,13 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12 as _r2_as_v12
-from opera.r2.decompose import _try_load_r1_block
-from opera.r7.config import R7Config
-from opera.v12.config import V12Config
-from opera.v12.data import load_partition
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12 as _r2_as_v12
+from r2.decompose import _try_load_r1_block
+from r7.config import R7Config
+from v12.config import V12Config
+from v12.data import load_partition
 
 
 def jsonable(x):

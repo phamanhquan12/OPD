@@ -8,12 +8,12 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12 as _r2_as_v12
-from opera.r2.decompose import _try_load_r1_block
-from opera.r9.config import R9Config
-from opera.r9.predictors import (
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12 as _r2_as_v12
+from r2.decompose import _try_load_r1_block
+from r9.config import R9Config
+from r9.predictors import (
     fit_linear,
     fit_mean,
     fit_mlp,
@@ -21,9 +21,9 @@ from opera.r9.predictors import (
     predict_mean,
     predict_mlp,
 )
-from opera.r9.targets import build_oracle_targets, kfold_splits, unit_rows
-from opera.v12.index import load_index
-from opera.v12.student import make_student
+from r9.targets import build_oracle_targets, kfold_splits, unit_rows
+from v12.index import load_index
+from v12.student import make_student
 
 R5_C_AVAILABLE = 0.700
 R5_C_FIXED_DOC = 0.703
@@ -183,7 +183,7 @@ def run_audit(cfg: R9Config) -> dict:
         Z_mlp[te] = Z0[te] + predict_mlp(mlp, Z0[te], device)
         del mlp
         if not cfg.skip_encoder:
-            from opera.r9.encoder import train_encoder_toward_zstar
+            from r9.encoder import train_encoder_toward_zstar
             Z_all, em = train_encoder_toward_zstar(
                 v12, qtexts, Z_star, tr,
                 steps=cfg.encoder_steps, lr=cfg.encoder_lr,
@@ -228,7 +228,7 @@ def run_audit(cfg: R9Config) -> dict:
     ]
     del mlp_all
     if not cfg.skip_encoder:
-        from opera.r9.encoder import train_encoder_toward_zstar
+        from r9.encoder import train_encoder_toward_zstar
         Z_is, em_is = train_encoder_toward_zstar(
             v12, qtexts, Z_star, np.arange(n, dtype=np.int64),
             steps=cfg.encoder_steps, lr=cfg.encoder_lr,

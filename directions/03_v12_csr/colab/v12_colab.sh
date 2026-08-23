@@ -6,7 +6,8 @@ set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
 export COLAB_GPU_TYPE="${COLAB_GPU_TYPE:-G4}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 
@@ -17,7 +18,7 @@ fi
 
 if [[ "${ACTION}" == "stage0" || "${ACTION}" == "stage1" || "${ACTION}" == "stage2" || "${ACTION}" == "stage3" || "${ACTION}" == "stage4" ]]; then
   stage="${ACTION#stage}"
-  python3 "${ROOT_DIR}/scripts/build_v12_colab_stage0.py" \
+  python3 "${HERE}/build_v12_colab_stage0.py" \
     --stage "${stage}" --out "/tmp/_gen_v12_stage${stage}.py"
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-stage${stage}-$(date -u +%Y%m%dT%H%M%SZ).txt"

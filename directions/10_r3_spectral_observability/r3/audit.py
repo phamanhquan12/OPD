@@ -6,18 +6,18 @@ import json
 
 import numpy as np
 
-from opera.r1.metrics import headroom_and_C, metric_bundle
-from opera.r2.config import R2Config
-from opera.r2.decompose import _as_v12, _ckpt, _try_load_r1_block
-from opera.r1.block import score_student_block
-from opera.v12.config import H1_LATE_STEP
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.r2.mask import mask_stats
-from opera.r3.complete import masked_rank_softimpute
-from opera.r3.config import K_SWEEP_DEFAULT, MASKS_DEFAULT, R3Config, R_SWEEP_DEFAULT
-from opera.r3.masks import build_mask, random_row_mask
-from opera.r3.spectrum import (
+from r1.metrics import headroom_and_C, metric_bundle
+from r2.config import R2Config
+from r2.decompose import _as_v12, _ckpt, _try_load_r1_block
+from r1.block import score_student_block
+from v12.config import H1_LATE_STEP
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from r2.mask import mask_stats
+from r3.complete import masked_rank_softimpute
+from r3.config import K_SWEEP_DEFAULT, MASKS_DEFAULT, R3Config, R_SWEEP_DEFAULT
+from r3.masks import build_mask, random_row_mask
+from r3.spectrum import (
     band_means,
     energy_weighted_recovery,
     mode_recovery,
@@ -264,7 +264,7 @@ def run_audit(
     # Late student Top-K vs theta0 (solver-free + one completion)
     late_cmp = None
     if S_late is not None:
-        from opera.r2.mask import topk_mask
+        from r2.mask import topk_mask
         M0 = topk_mask(block.S, 64)
         ML = topk_mask(S_late, 64)
         overlap = float((M0 * ML).sum() / (M0.sum() + 1e-12))

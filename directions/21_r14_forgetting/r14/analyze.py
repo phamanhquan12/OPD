@@ -6,8 +6,8 @@ import json
 
 import numpy as np
 
-from opera.r13.metrics import json_clean
-from opera.r14.config import (
+from r13.metrics import json_clean
+from r14.config import (
     A0_HYPOTHESIS,
     A0_SEEDS,
     FHAT_MEDIAN_GO,

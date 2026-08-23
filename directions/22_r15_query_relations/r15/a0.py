@@ -10,15 +10,15 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r12.a1_config import A1Config, PROTOCOL_CLAIM, STUDENTS, TEACHERS
-from opera.r12.exposure import nested_stages
-from opera.r12.metrics_a1 import reverse_kl_np
-from opera.r12.train_a1 import fingerprint, load_taus
-from opera.r12.v12wrap import v12_cfg
-from opera.r13.metrics import json_clean
-from opera.r13.train_b1 import ensure_local_teacher_cache, persist_local_teacher_cache
-from opera.r15.analyze import decide
-from opera.r15.config import (
+from r12.a1_config import A1Config, PROTOCOL_CLAIM, STUDENTS, TEACHERS
+from r12.exposure import nested_stages
+from r12.metrics_a1 import reverse_kl_np
+from r12.train_a1 import fingerprint, load_taus
+from r12.v12wrap import v12_cfg
+from r13.metrics import json_clean
+from r13.train_b1 import ensure_local_teacher_cache, persist_local_teacher_cache
+from r15.analyze import decide
+from r15.config import (
     A0_HYPOTHESIS,
     METHOD_LONG,
     METHOD_NAME,
@@ -29,7 +29,7 @@ from opera.r15.config import (
     R15Config,
     r13_top32_student_path,
 )
-from opera.r15.metrics import (
+from r15.metrics import (
     column_shuffle_null,
     cosine_gram,
     hist_offdiag,
@@ -42,10 +42,10 @@ from opera.r15.metrics import (
     topk_id_sets,
     triu_spearman,
 )
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
+from v12.data import load_corpus_texts, load_partition
+from v12.index import load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
 
 RETRIEVE_BS = 16
 LOG_EVERY = 64

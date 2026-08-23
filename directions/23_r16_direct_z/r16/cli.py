@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r16.config import (
+from r16.config import (
     A0_HYPOTHESIS,
     AQR_LOCKED,
     DELTA_FROZEN_MIN,
@@ -56,12 +56,12 @@ def cmd_status(_ns):
 
 
 def cmd_a0(ns):
-    from opera.r16.a0 import run_a0
+    from r16.a0 import run_a0
     run_a0(r16_from_args(ns))
 
 
 def cmd_a0_analyze(ns):
-    from opera.r16.analyze import analyze_a0
+    from r16.analyze import analyze_a0
     analyze_a0(r16_from_args(ns))
 
 
@@ -72,7 +72,7 @@ def cmd_aqr(_ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r16", description="R16 Direct-z oracle A0")
+    ap = argparse.ArgumentParser(prog="r16", description="R16 Direct-z oracle A0")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="R16 claim boundary")
     p = sub.add_parser("a0", help="Query-embedding reverse-KL ceiling (no encoder training)")

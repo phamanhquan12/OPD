@@ -6,7 +6,7 @@ import unittest
 
 import numpy as np
 
-from opera.r15.metrics import (
+from r15.metrics import (
     column_shuffle_null,
     cosine_gram,
     linear_cka,

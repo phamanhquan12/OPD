@@ -15,15 +15,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from opera.v12.config import V12Config, slug
-from opera.v12.data import load_msmarco_dev
-from opera.v12.index import FrozenIndex, load_index
-from opera.v12.student import QueryEncoder, make_student
-from opera.v12._opera_code import ensure_opera_code
+from v12.config import V12Config, slug
+from v12.data import load_msmarco_dev
+from v12.index import FrozenIndex, load_index
+from v12.student import QueryEncoder, make_student
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year, ndcg10_manual  # noqa: E402
-from opera.v12.trecdl import ensure_trecdl  # noqa: E402
+from v12.trecdl import ensure_trecdl  # noqa: E402
 
 BEIR_DATASETS = ("scifact", "nfcorpus", "fiqa")
 BEIR_URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/{}.zip"

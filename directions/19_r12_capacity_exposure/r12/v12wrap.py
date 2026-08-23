@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from opera.r12.a1_config import A1Config
-from opera.v12.config import V12Config, slug
+from r12.a1_config import A1Config
+from v12.config import V12Config, slug
 
 
 def v12_cfg(

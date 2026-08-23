@@ -7,12 +7,12 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
-from opera.v12.config import V12Config
-from opera.v12.data import CorpusTexts, load_eval_qrels, load_partition
-from opera.v12.engine import retrieve_rows
-from opera.v12.index import FrozenIndex
-from opera.v12.student import QueryEncoder
-from opera.v12.teacher_cache import CachedReranker
+from v12.config import V12Config
+from v12.data import CorpusTexts, load_eval_qrels, load_partition
+from v12.engine import retrieve_rows
+from v12.index import FrozenIndex
+from v12.student import QueryEncoder
+from v12.teacher_cache import CachedReranker
 
 
 @dataclass

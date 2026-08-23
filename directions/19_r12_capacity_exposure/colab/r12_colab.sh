@@ -12,7 +12,8 @@
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 WHICH="${2:-all}"
@@ -41,7 +42,7 @@ if [[ "${ACTION}" == "ladder" || "${ACTION}" == "index" || "${ACTION}" == "calib
   if [[ "${ACTION}" == "index" ]]; then
     extra+=(--which "${WHICH}")
   fi
-  python3 "${ROOT_DIR}/scripts/build_r12_colab.py" --out "/tmp/_gen_r12.py" \
+  python3 "${HERE}/build_r12_colab.py" --out "/tmp/_gen_r12.py" \
     --action "${ACTION}" "${extra[@]+"${extra[@]}"}"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r12-${ACTION}-$(date -u +%Y%m%dT%H%M%SZ).txt"
   # ladder ~30-90m; index hours; grid many hours

@@ -16,19 +16,19 @@ from typing import Iterable
 
 import numpy as np
 
-from opera.v12._opera_code import ensure_opera_code
-from opera.v12.config import (
+from v12._code_path import ensure_shared_code
+from v12.config import (
     N_DESIGN,
     N_HYPOTHESIS_CONFIRM,
     PARTITION_SEED,
     V12Config,
 )
 
-ensure_opera_code()
+ensure_shared_code()
 from prep_data import fetch_matching, iter_rows, open_maybe_gz  # noqa: E402
 from prep_train import load_qrels  # noqa: E402
 from eval_trecdl import YEARS, load_year  # noqa: E402
-from opera.v12.trecdl import ensure_trecdl  # noqa: E402
+from v12.trecdl import ensure_trecdl  # noqa: E402
 
 _NORM_RE = re.compile(r"[^a-z0-9 ]+")
 PARTITIONS = ("design", "hypothesis_confirm", "final_train")

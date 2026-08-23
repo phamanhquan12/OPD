@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r3.config import (
+from r3.config import (
     K_SWEEP_DEFAULT,
     MASKS_DEFAULT,
     R_SWEEP_DEFAULT,
@@ -32,7 +32,7 @@ def cmd_status(ns):
 
 
 def cmd_audit(ns):
-    from opera.r3.audit import run_audit
+    from r3.audit import run_audit
     cfg = config_from_args(ns)
     ranks = tuple(int(x) for x in ns.ranks.split(",")) if ns.ranks else R_SWEEP_DEFAULT
     ks = tuple(int(x) for x in ns.ks.split(",")) if ns.ks else K_SWEEP_DEFAULT
@@ -41,7 +41,7 @@ def cmd_audit(ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r3", description="R3 spectral observability")
+    ap = argparse.ArgumentParser(prog="r3", description="R3 spectral observability")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

@@ -6,9 +6,9 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from opera.r9.targets import unit_rows
-from opera.v12.student import QueryEncoder, make_student
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from r9.targets import unit_rows
+from v12.student import QueryEncoder, make_student
+from v12.virtual_optim import clip_grads_, make_adamw
 
 
 def _encode_train(student: QueryEncoder, texts: list[str], batch: int) -> torch.Tensor:

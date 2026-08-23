@@ -11,7 +11,7 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from opera.v12.config import (
+from v12.config import (
     BATCH_QUERIES,
     DESIGN_PAIR_STUDENT,
     DESIGN_PAIR_TEACHER,

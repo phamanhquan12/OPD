@@ -16,6 +16,6 @@ CE matrix factorization / CUR as an algorithm (Yadav et al.). SVD here is an **o
 - Large \(C_{384}\) with large \(\|T_r^\star-S\|\) → representable-but-unlearned gap; only then design a method after a novelty collision check.
 
 ```bash
-python -m opera.r1 audit-compressibility --root $R1_ROOT --v12-root $V12_ROOT \
+python -m r1 audit-compressibility --root $R1_ROOT --v12-root $V12_ROOT \
   --n-queries 512 --m-docs 512 --rank-r 384 --device cuda
 ```

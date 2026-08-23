@@ -7,10 +7,10 @@ from dataclasses import dataclass
 import numpy as np
 import torch
 
-from opera.v12.config import V12Config
-from opera.v12.data import CorpusTexts
-from opera.v12.index import FrozenIndex
-from opera.v12.routability import (
+from v12.config import V12Config
+from v12.data import CorpusTexts
+from v12.index import FrozenIndex
+from v12.routability import (
     FrozenSlate,
     boundary_utility,
     csr_weights,
@@ -21,9 +21,9 @@ from opera.v12.routability import (
     score_margin,
     softmax_entropy,
 )
-from opera.v12.student import QueryEncoder
-from opera.v12.teacher_cache import CachedReranker
-from opera.v12.virtual_optim import (
+from v12.student import QueryEncoder
+from v12.teacher_cache import CachedReranker
+from v12.virtual_optim import (
     apply_params_,
     functional_step_from_live,
     restore_params_,

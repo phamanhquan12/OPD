@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r13.config import (
+from r13.config import (
     B1_ARMS,
     B1_HYPOTHESIS,
     DELTA_SC_TOP32_MIN,
@@ -51,12 +51,12 @@ def cmd_status(_ns):
 
 
 def cmd_a0(ns):
-    from opera.r13.a0 import run_a0
+    from r13.a0 import run_a0
     run_a0(r13_from_args(ns))
 
 
 def cmd_b1(ns):
-    from opera.r13.train_b1 import run_b1
+    from r13.train_b1 import run_b1
     cfg = r13_from_args(ns)
     arms = (ns.arm,) if getattr(ns, "arm", None) else None
     seeds = (ns.cell_seed,) if getattr(ns, "cell_seed", None) else None
@@ -64,12 +64,12 @@ def cmd_b1(ns):
 
 
 def cmd_b1_analyze(ns):
-    from opera.r13.analyze_b1 import analyze_b1
+    from r13.analyze_b1 import analyze_b1
     analyze_b1(r13_from_args(ns))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r13", description="R13 SC-OPD A0/B1")
+    ap = argparse.ArgumentParser(prog="r13", description="R13 SC-OPD A0/B1")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("status", help="R13 claim boundary")
     p = sub.add_parser("a0", help="Support-opportunity diagnostic (no training)")

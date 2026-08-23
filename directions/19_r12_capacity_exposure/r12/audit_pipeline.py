@@ -15,19 +15,19 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from opera.r12.a1_config import D_LOW, STUDENTS, TEACHERS, A1Config
-from opera.r12.eval_a1 import eval_msmarco, eval_trec
-from opera.r12.exposure import nested_stages
-from opera.r12.metrics_a1 import reverse_kl_np, softmax_entropy_np
-from opera.r12.train_a1 import collect_bank, load_taus, train_on_bank
-from opera.r12.v12wrap import v12_cfg
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import pack_slates
-from opera.v12.index import load_index
-from opera.v12.routability import reverse_kl
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from r12.a1_config import D_LOW, STUDENTS, TEACHERS, A1Config
+from r12.eval_a1 import eval_msmarco, eval_trec
+from r12.exposure import nested_stages
+from r12.metrics_a1 import reverse_kl_np, softmax_entropy_np
+from r12.train_a1 import collect_bank, load_taus, train_on_bank
+from r12.v12wrap import v12_cfg
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import pack_slates
+from v12.index import load_index
+from v12.routability import reverse_kl
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.virtual_optim import clip_grads_, make_adamw
 
 
 def _softmax_np(x: np.ndarray, tau: float) -> np.ndarray:
@@ -606,7 +606,7 @@ def run_pipeline_audit(a1: A1Config) -> dict:
     tau_s0, tau_t0 = taus0.tau_s, taus0.tau_t
     print(f"[audit] named taus base/L6 {taus0.as_dict()}", flush=True)
     try:
-        from opera.r12.analyze_a1 import analyze
+        from r12.analyze_a1 import analyze
         analyze(a1)
     except Exception as exc:  # noqa: BLE001
         print(f"[audit] analyze did not rewrite summary: {exc}", flush=True)

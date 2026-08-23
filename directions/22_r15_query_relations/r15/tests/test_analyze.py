@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import unittest
 
-from opera.r15.analyze import decide
+from r15.analyze import decide
 
 
 def _raw(**kw):

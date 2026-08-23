@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from opera.r2.mask import topk_mask
+from r2.mask import topk_mask
 
 
 def random_row_mask(n: int, m: int, k: int, rng: np.random.Generator) -> np.ndarray:

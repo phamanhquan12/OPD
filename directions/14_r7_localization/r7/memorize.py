@@ -5,13 +5,13 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from opera.r1.block import score_student_block
-from opera.r6.losses import loss_mean
-from opera.r7.common import c_pack, topk_idx
-from opera.v12.index import FrozenIndex
-from opera.v12.student import QueryEncoder, make_student
-from opera.v12.train import load_taus
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from r1.block import score_student_block
+from r6.losses import loss_mean
+from r7.common import c_pack, topk_idx
+from v12.index import FrozenIndex
+from v12.student import QueryEncoder, make_student
+from v12.train import load_taus
+from v12.virtual_optim import clip_grads_, make_adamw
 
 
 def _encode_train(student: QueryEncoder, texts: list[str], batch: int) -> torch.Tensor:

@@ -57,13 +57,4 @@ Mean nDCG@10 over 5 seeds. v11: NFCorpus 0.318, SciFact 0.714. SciFact Recall@10
 
 v1 dropped ordinary KD and collapsed NFCorpus. v11 is a write-enable, not Jacobian FPD. Qwen was never run.
 
-To import `opera.*` from this folder:
-
-```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
-```
-
-Colab launchers under `colab/` were written for the original workspace
-(`/mnt/d/OPD` + package `On-Policy-Distill/opera`). They still work from that
-layout. From this snapshot, prefer `python -m opera.<pkg> ...` with `PYTHONPATH`
-set as above.
+This folder is a single-file benchmark (`small_model_objective_benchmark.py`). It does not use `v12`.

@@ -15,16 +15,16 @@ import numpy as np
 import pandas as pd
 import torch
 
-from opera.v12.config import V12Config
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import pack_slates
-from opera.v12.hypothesis import _load_student_at_ckpt, default_h1_ckpts
-from opera.v12.index import load_index
-from opera.v12.teacher_cache import make_teacher
-from opera.v13.cone import build_regions
-from opera.v13.config import V13Config
-from opera.v13.correction import make_independent_field
-from opera.v13.spectrum import spectrum_report
+from v12.config import V12Config
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import pack_slates
+from v12.hypothesis import _load_student_at_ckpt, default_h1_ckpts
+from v12.index import load_index
+from v12.teacher_cache import make_teacher
+from v13.cone import build_regions
+from v13.config import V13Config
+from v13.correction import make_independent_field
+from v13.spectrum import spectrum_report
 
 
 def _as_v12(cfg: V13Config) -> V12Config:

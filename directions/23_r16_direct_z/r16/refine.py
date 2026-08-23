@@ -11,7 +11,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from opera.v12.routability import reverse_kl
+from v12.routability import reverse_kl
 
 BT_ITERS = 12
 ALPHA_MIN = 1e-8

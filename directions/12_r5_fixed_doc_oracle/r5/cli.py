@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r5.config import K_SWEEP_DEFAULT, add_common_args, config_from_args
+from r5.config import K_SWEEP_DEFAULT, add_common_args, config_from_args
 
 
 def cmd_status(ns):
@@ -21,14 +21,14 @@ def cmd_status(ns):
 
 
 def cmd_audit(ns):
-    from opera.r5.audit import run_audit
+    from r5.audit import run_audit
     cfg = config_from_args(ns)
     ks = tuple(int(x) for x in ns.ks.split(",")) if ns.ks else K_SWEEP_DEFAULT
     run_audit(cfg, ks=ks)
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r5", description="R5 fixed-doc oracle")
+    ap = argparse.ArgumentParser(prog="r5", description="R5 fixed-doc oracle")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

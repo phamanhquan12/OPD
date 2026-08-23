@@ -24,21 +24,21 @@ Same V12 MiniLM query encoder + BGE-m3 teacher, evaluated on the frozen R1 512×
 Hugging Face + ir-datasets/NIST (no files in git):
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
 export V12_ROOT=/path/to/drive/OPD/v12   # corpus, index, teacher cache
-python -m opera.v12 prepare-data --root $V12_ROOT
-python -m opera.v12 build-index --root $V12_ROOT
-python -m opera.v12 calibrate --root $V12_ROOT
+python -m v12 prepare-data --root $V12_ROOT
+python -m v12 build-index --root $V12_ROOT
+python -m v12 calibrate --root $V12_ROOT
 ```
 
-`prepare-data` pulls BeIR/msmarco via `opera/code/prep_data.py`. TREC DL files are fetched by `opera/v12/trecdl.py` (Azure query TSVs + ir-datasets qrel mirrors). Models download through `sentence-transformers` / `transformers` into `$HF_HOME`.
+`prepare-data` pulls BeIR/msmarco via `scripts/code/prep_data.py`. TREC DL files are fetched by `v12/trecdl.py` (Azure query TSVs + ir-datasets qrel mirrors). Models download through `sentence-transformers` / `transformers` into `$HF_HOME`.
 
 Requires the R1 block under `$R1_ROOT` (built once, reused by R2–R9).
 
 ## Run the experiment
 
 ```bash
-python -m opera.r1 audit-compressibility --root $R1_ROOT --v12-root $V12_ROOT \
+python -m r1 audit-compressibility --root $R1_ROOT --v12-root $V12_ROOT \
   --n-queries 512 --m-docs 512 --rank-r 384 --device cuda
 ```
 
@@ -51,19 +51,19 @@ Top-10 teacher-agreement C of the free SVD oracle vs vanilla OPD student. Oracle
 
 - `r1/` — code unique to this direction
 - `colab/` — Colab launchers (if present)
-- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/opera/`](../_shared/README.md).
+- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/scripts/`](../_shared/README.md).
 
 
 ## Notes
 
 If C_384 had been tiny we would have quit OPD. It was large. Mystery is why training does not take the headroom.
 
-To use the shared runtime (corpus prep / index / `opera.v12`):
+To use the shared runtime (corpus prep / index / `v12`):
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 This folder’s unique sources are the top-level package directories listed above
-(not a second copy of `opera/v12` or `opera/code`). Colab scripts still expect
+(not a second copy of `v12` or `scripts/code`). Colab scripts still expect
 the original workspace (`On-Policy-Distill/opera`).

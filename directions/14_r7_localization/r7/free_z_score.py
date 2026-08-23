@@ -5,9 +5,9 @@ from __future__ import annotations
 import numpy as np
 import torch
 
-from opera.r5.oracle import masked_query_truncated
-from opera.r6.optimize import fit_free_query
-from opera.r7.common import c_pack, topk_idx
+from r5.oracle import masked_query_truncated
+from r6.optimize import fit_free_query
+from r7.common import c_pack, topk_idx
 
 
 def run_free_z_score(

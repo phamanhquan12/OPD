@@ -81,7 +81,7 @@ def masked_rank_softimpute(
 
 def free_rank_curve(T: np.ndarray, ranks: list[int]) -> list[dict]:
     """R1-style truncated SVD curve (diagnostic correction: report full r sweep)."""
-    from opera.r1.factorize import factorized_oracle
+    from r1.factorize import factorized_oracle
 
     rows = []
     for r in ranks:

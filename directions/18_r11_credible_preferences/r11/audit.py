@@ -7,33 +7,33 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r10.metrics import auroc, auprc, brier
-from opera.r11.collect import (
+from r10.metrics import auroc, auprc, brier
+from r11.collect import (
     as_v12,
     ckpt_path,
     collect_pool,
     load_trec_queries,
     save_pool,
 )
-from opera.r11.config import (
+from r11.config import (
     ALPHA,
     AUROC_DELTA_MIN,
     H0_MIN_MEDIAN_STD,
     R11Config,
     UNRESOLVED_MIN,
 )
-from opera.r11.pairs import (
+from r11.pairs import (
     expand_pairs,
     judged_correct,
     risk_coverage,
     slate_entropy,
 )
-from opera.r11.teacher_mc import StochasticTeacher, h0_probe
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import retrieve_rows
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.v12.train import load_taus
+from r11.teacher_mc import StochasticTeacher, h0_probe
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import retrieve_rows
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from v12.train import load_taus
 
 
 def _jsonable(x):

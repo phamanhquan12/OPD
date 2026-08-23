@@ -7,13 +7,13 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r12.a1_config import A1Config, STUDENTS, TEACHERS
-from opera.r12.exposure import nested_stages
-from opera.r12.v12wrap import v12_cfg
-from opera.r13.metrics import json_clean
-from opera.r15.config import N_QUERIES, STUDENT_KEY, TEACHER_KEY, R15Config, r15_from_args
-from opera.r15.metrics import pairwise_jaccard, triu_spearman
-from opera.v12.data import load_eval_qrels, load_partition
+from r12.a1_config import A1Config, STUDENTS, TEACHERS
+from r12.exposure import nested_stages
+from r12.v12wrap import v12_cfg
+from r13.metrics import json_clean
+from r15.config import N_QUERIES, STUDENT_KEY, TEACHER_KEY, R15Config, r15_from_args
+from r15.metrics import pairwise_jaccard, triu_spearman
+from v12.data import load_eval_qrels, load_partition
 
 
 def diagnostic_queries(v12, n: int, seed: int):

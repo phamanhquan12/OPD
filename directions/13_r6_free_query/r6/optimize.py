@@ -6,8 +6,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from opera.r6.losses import loss_mean
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from r6.losses import loss_mean
+from v12.virtual_optim import clip_grads_, make_adamw
 
 
 def gather_obs(

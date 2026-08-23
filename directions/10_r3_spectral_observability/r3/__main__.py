@@ -1,4 +1,4 @@
-from opera.r3.cli import main
+from r3.cli import main
 
 if __name__ == "__main__":
     main()

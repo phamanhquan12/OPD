@@ -12,8 +12,8 @@ import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from opera.r12.a1_config import PROTOCOL, add_a1_args, default_r12_root, default_v12_root
-from opera.r13.config import K_SLATE, M_POOL, SEED, STUDENT_KEY, TEACHER_KEY
+from r12.a1_config import PROTOCOL, add_a1_args, default_r12_root, default_v12_root
+from r13.config import K_SLATE, M_POOL, SEED, STUDENT_KEY, TEACHER_KEY
 
 METHOD_NAME = "TSR-OPD"
 METHOD_LONG = "Temporal Support Replay for Retrieval Distillation"

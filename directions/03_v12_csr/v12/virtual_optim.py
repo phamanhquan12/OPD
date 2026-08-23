@@ -15,7 +15,7 @@ from dataclasses import dataclass
 import torch
 from torch.optim import AdamW
 
-from opera.v12.config import BETAS, EPS, GRAD_CLIP, LR, WEIGHT_DECAY, VIRTUAL_ADAMW_ATOL
+from v12.config import BETAS, EPS, GRAD_CLIP, LR, WEIGHT_DECAY, VIRTUAL_ADAMW_ATOL
 
 
 def make_adamw(params, lr: float = LR, weight_decay: float = WEIGHT_DECAY) -> AdamW:

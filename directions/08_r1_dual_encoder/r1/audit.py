@@ -7,15 +7,15 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.v12.config import V12Config, H1_EARLY_STEP, H1_LATE_STEP, H1_MID_STEP
-from opera.v12.data import load_corpus_texts
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.v12.teacher_cache import make_teacher
-from opera.r1.block import make_block, score_student_block
-from opera.r1.config import R1Config
-from opera.r1.factorize import factorized_oracle, row_center
-from opera.r1.metrics import headroom_and_C, metric_bundle
+from v12.config import V12Config, H1_EARLY_STEP, H1_LATE_STEP, H1_MID_STEP
+from v12.data import load_corpus_texts
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from v12.teacher_cache import make_teacher
+from r1.block import make_block, score_student_block
+from r1.config import R1Config
+from r1.factorize import factorized_oracle, row_center
+from r1.metrics import headroom_and_C, metric_bundle
 
 
 def _as_v12(cfg: R1Config) -> V12Config:

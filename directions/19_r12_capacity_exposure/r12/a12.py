@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from opera.r12.a1_config import (
+from r12.a1_config import (
     D_HIGH,
     D_LOW,
     PROTOCOL,
@@ -18,7 +18,7 @@ from opera.r12.a1_config import (
     A1Config,
     cell_id,
 )
-from opera.r12.train_a1 import run_cell
+from r12.train_a1 import run_cell
 
 A12_STUDENTS = ("small", "large")
 A12_TEACHERS = ("L4", "L6")

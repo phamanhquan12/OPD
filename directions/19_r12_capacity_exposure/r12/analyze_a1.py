@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r12.a1_config import D_HIGH, D_LOW, SEEDS, STUDENTS, TEACHERS, A1Config, cell_id
+from r12.a1_config import D_HIGH, D_LOW, SEEDS, STUDENTS, TEACHERS, A1Config, cell_id
 
 
 def _boot_mean(xs: list[float], rng: np.random.Generator, n=2000) -> dict:

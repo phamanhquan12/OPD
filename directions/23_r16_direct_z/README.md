@@ -26,22 +26,22 @@ Data: same MS MARCO 8.8M + TREC DL 19/20. K=32. τ_S≈0.0131, τ_T≈0.674. No 
 Hugging Face + ir-datasets/NIST (no files in git):
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
 export V12_ROOT=/path/to/drive/OPD/v12   # corpus, index, teacher cache
-python -m opera.v12 prepare-data --root $V12_ROOT
-python -m opera.v12 build-index --root $V12_ROOT
-python -m opera.v12 calibrate --root $V12_ROOT
+python -m v12 prepare-data --root $V12_ROOT
+python -m v12 build-index --root $V12_ROOT
+python -m v12 calibrate --root $V12_ROOT
 ```
 
-`prepare-data` pulls BeIR/msmarco via `opera/code/prep_data.py`. TREC DL files are fetched by `opera/v12/trecdl.py` (Azure query TSVs + ir-datasets qrel mirrors). Models download through `sentence-transformers` / `transformers` into `$HF_HOME`.
+`prepare-data` pulls BeIR/msmarco via `scripts/code/prep_data.py`. TREC DL files are fetched by `v12/trecdl.py` (Azure query TSVs + ir-datasets qrel mirrors). Models download through `sentence-transformers` / `transformers` into `$HF_HOME`.
 
 Uses R13 Top-32 OPD checkpoints for the trained-OPD baseline.
 
 ## Run the experiment
 
 ```bash
-python -m opera.r16 a0 --root $R16_ROOT --v12-root $V12_ROOT
-python -m opera.r16 a0-analyze --root $R16_ROOT
+python -m r16 a0 --root $R16_ROOT --v12-root $V12_ROOT
+python -m r16 a0-analyze --root $R16_ROOT
 ```
 
 Invalid Adam lr=0.1 run is archived and must not be treated as Case C.
@@ -55,19 +55,19 @@ n=2000 official MS MARCO passage-dev + TREC n=97. Direct-z nDCG@10 0.457 vs froz
 
 - `r16/` — code unique to this direction
 - `colab/` — Colab launchers (if present)
-- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/opera/`](../_shared/README.md).
+- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/scripts/`](../_shared/README.md).
 
 
 ## Notes
 
 Oracle, not the paper (TOUR/ReFIT/TTT-Embed occupy test-time query refinement). Next named method is amortizing z* into a shared encoder after a novelty check. Do not implement AQR in this snapshot.
 
-To use the shared runtime (corpus prep / index / `opera.v12`):
+To use the shared runtime (corpus prep / index / `v12`):
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
 ```
 
 This folder’s unique sources are the top-level package directories listed above
-(not a second copy of `opera/v12` or `opera/code`). Colab scripts still expect
+(not a second copy of `v12` or `scripts/code`). Colab scripts still expect
 the original workspace (`On-Policy-Distill/opera`).

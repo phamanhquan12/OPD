@@ -13,5 +13,5 @@ with \(p^\star\) the shared ridge-least-squares parameter update fit by CG+JVP/V
 Same reconstructed V12 H1 episodes. No new OPD training. No H1/H2 rerun.
 
 ```bash
-python -m opera.v14 diagnose-realizability --root $V14_ROOT --v12-root $V12_ROOT --device cuda
+python -m v14 diagnose-realizability --root $V14_ROOT --v12-root $V12_ROOT --device cuda
 ```

@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r12.a1_config import (
+from r12.a1_config import (
     D_HIGH,
     FIT_N,
     PROTOCOL,
@@ -25,16 +25,16 @@ from opera.r12.a1_config import (
     TEACHERS,
     A1Config,
 )
-from opera.r12.exposure import nested_stages, slate_hash
-from opera.r12.metrics_a1 import reverse_kl_np, slate_dist_stats
-from opera.r12.train_a1 import (
+from r12.exposure import nested_stages, slate_hash
+from r12.metrics_a1 import reverse_kl_np, slate_dist_stats
+from r12.train_a1 import (
     fingerprint,
     load_taus,
     preflight_or_die,
     train_on_bank,
 )
-from opera.r12.v12wrap import v12_cfg
-from opera.r13.config import (
+from r12.v12wrap import v12_cfg
+from r13.config import (
     B1_ARMS,
     B1_D_ON,
     B1_HYPOTHESIS,
@@ -48,29 +48,29 @@ from opera.r13.config import (
     STUDENT_KEY,
     TEACHER_KEY,
 )
-from opera.r13.eval_b1 import (
+from r13.eval_b1 import (
     eval_msmarco,
     eval_trec,
     promotions_for_split,
     tcp_at_k,
 )
-from opera.r13.metrics import (
+from r13.metrics import (
     cross_boundary_agreement,
     cross_boundary_yield,
     json_clean,
     yield_by_tail_band,
 )
-from opera.r13.select import qrng, select_indices
-from opera.v12.data import load_corpus_texts, load_eval_qrels, load_msmarco_dev, load_partition
-from opera.v12.index import index_paths, load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.trecdl import ensure_trecdl
-from opera.v12.virtual_optim import make_adamw
+from r13.select import qrng, select_indices
+from v12.data import load_corpus_texts, load_eval_qrels, load_msmarco_dev, load_partition
+from v12.index import index_paths, load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.trecdl import ensure_trecdl
+from v12.virtual_optim import make_adamw
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year  # noqa: E402
 
 RETRIEVE_BS = 16

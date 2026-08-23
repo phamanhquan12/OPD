@@ -7,8 +7,8 @@ import unittest
 import torch
 import torch.nn as nn
 
-from opera.v12.config import VIRTUAL_ADAMW_ATOL
-from opera.v12.virtual_optim import (
+from v12.config import VIRTUAL_ADAMW_ATOL
+from v12.virtual_optim import (
     assert_close,
     clone_adamw_step,
     functional_step_from_live,

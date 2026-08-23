@@ -6,14 +6,14 @@ import argparse
 import json
 from pathlib import Path
 
-from opera.v12.config import (
+from v12.config import (
     H1_EPISODES_PER_CKPT,
     H1_SMOKE_EPISODES,
     add_common_args,
     config_from_args,
 )
-from opera.v12.theory import all_propositions
-from opera.v12.virtual_optim import (
+from v12.theory import all_propositions
+from v12.virtual_optim import (
     VIRTUAL_ADAMW_ATOL,
     assert_close,
     clone_adamw_step,
@@ -27,7 +27,7 @@ def _cfg(ns):
 
 
 def cmd_prepare_data(ns):
-    from opera.v12.data import prepare_full_corpus, prepare_partitions
+    from v12.data import prepare_full_corpus, prepare_partitions
     cfg = _cfg(ns)
     cfg.ensure_dirs()
     prepare_full_corpus(cfg)
@@ -36,8 +36,8 @@ def cmd_prepare_data(ns):
 
 
 def cmd_build_index(ns):
-    from opera.v12.index import build_index
-    from opera.v12.student import make_student
+    from v12.index import build_index
+    from v12.student import make_student
     cfg = _cfg(ns)
     student = make_student(cfg)
     build_index(cfg, student)
@@ -45,12 +45,12 @@ def cmd_build_index(ns):
 
 
 def cmd_calibrate(ns):
-    from opera.v12.hypothesis import run_calibrate
+    from v12.hypothesis import run_calibrate
     run_calibrate(_cfg(ns))
 
 
 def cmd_headroom(ns):
-    from opera.v12.hypothesis import run_headroom
+    from v12.hypothesis import run_headroom
     run_headroom(_cfg(ns))
 
 
@@ -88,11 +88,11 @@ def cmd_test_theory(ns):
 
 
 def cmd_smoke(ns):
-    from opera.v12.data import prepare_full_corpus, prepare_partitions
-    from opera.v12.index import build_index
-    from opera.v12.student import make_student
-    from opera.v12.hypothesis import run_calibrate
-    from opera.v12.train import run_train
+    from v12.data import prepare_full_corpus, prepare_partitions
+    from v12.index import build_index
+    from v12.student import make_student
+    from v12.hypothesis import run_calibrate
+    from v12.train import run_train
     cfg = _cfg(ns)
     cfg.fake_teacher = True
     cfg.arm = "vanilla"
@@ -118,12 +118,12 @@ def cmd_smoke(ns):
 
 
 def cmd_train(ns):
-    from opera.v12.train import run_train
+    from v12.train import run_train
     run_train(_cfg(ns))
 
 
 def cmd_h1(ns):
-    from opera.v12.hypothesis import analyze_h1, collect_h1, default_h1_ckpts
+    from v12.hypothesis import analyze_h1, collect_h1, default_h1_ckpts
     cfg = _cfg(ns)
     n_ep = ns.episodes or (H1_SMOKE_EPISODES if ns.init_only else H1_EPISODES_PER_CKPT)
     paths = []
@@ -143,7 +143,7 @@ def cmd_h1(ns):
 
 
 def cmd_h2(ns):
-    from opera.v12.hypothesis import analyze_h2, collect_h2
+    from v12.hypothesis import analyze_h2, collect_h2
     cfg = _cfg(ns)
     ckpt = Path(ns.ckpt) if ns.ckpt else None
     path = collect_h2(cfg, ckpt, ns.episodes or 128, ns.tag or "h2")
@@ -152,7 +152,7 @@ def cmd_h2(ns):
 
 
 def cmd_eval(ns):
-    from opera.v12.evaluate import run_eval
+    from v12.evaluate import run_eval
     run_eval(_cfg(ns), ckpt=ns.ckpt, name=ns.name)
 
 
@@ -168,7 +168,7 @@ def cmd_test(ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.v12", description="CSR-OPD / V12")
+    ap = argparse.ArgumentParser(prog="v12", description="CSR-OPD / V12")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

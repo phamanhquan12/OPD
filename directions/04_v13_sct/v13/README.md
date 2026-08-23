@@ -26,7 +26,7 @@ Each teacher preference \(a \succ b\) on frozen docs is a half-space \((v_a - v_
 ## Layout
 
 ```
-opera/v13/          # this package
+v13/          # this package
 runs/v13/           # under $V13_ROOT
 reports/v13/
 ```
@@ -42,11 +42,11 @@ Reuses V12 corpus, frozen index, teacher cache, partitions, checkpoints via `--v
 ## CLI
 
 ```bash
-python -m opera.v13 status
-python -m opera.v13 test-solver
+python -m v13 status
+python -m v13 test-solver
 # LOCKED:
-python -m opera.v13 one-step
-python -m opera.v13 train --arm sct
+python -m v13 one-step
+python -m v13 train --arm sct
 ```
 
-See `opera/v14/` for the next exploratory diagnostic.
+See `v14/` for the next exploratory diagnostic.

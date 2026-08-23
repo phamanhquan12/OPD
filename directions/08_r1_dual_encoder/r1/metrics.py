@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from opera.v12.evaluate import binary_ndcg
+from v12.evaluate import binary_ndcg
 
 
 def _topk_indices(scores: np.ndarray, k: int) -> np.ndarray:

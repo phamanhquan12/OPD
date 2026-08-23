@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r1.config import add_common_args, config_from_args
+from r1.config import add_common_args, config_from_args
 
 
 def cmd_status(ns):
@@ -25,13 +25,13 @@ def cmd_status(ns):
 
 
 def cmd_audit(ns):
-    from opera.r1.audit import run_audit
+    from r1.audit import run_audit
     cfg = config_from_args(ns)
     run_audit(cfg)
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r1", description="R1 compressibility audit")
+    ap = argparse.ArgumentParser(prog="r1", description="R1 compressibility audit")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

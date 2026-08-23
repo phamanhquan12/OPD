@@ -12,7 +12,7 @@ import math
 import numpy as np
 import torch
 
-from opera.r12.a1_config import (
+from r12.a1_config import (
     CALIB_N,
     DISAGREE_MIN,
     H_STAR_FRAC,
@@ -21,7 +21,7 @@ from opera.r12.a1_config import (
     TEACHERS,
     A1Config,
 )
-from opera.r12.metrics_a1 import (
+from r12.metrics_a1 import (
     agreement,
     calibrate_tau_median,
     graded_ndcg,
@@ -29,17 +29,17 @@ from opera.r12.metrics_a1 import (
     novelty,
     softmax_entropy_np,
 )
-from opera.r12.v12wrap import v12_cfg
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import retrieve_rows
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.trecdl import ensure_trecdl
+from r12.v12wrap import v12_cfg
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import retrieve_rows
+from v12.index import load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.trecdl import ensure_trecdl
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year  # noqa: E402
 
 
@@ -236,14 +236,14 @@ def run_ladder(a1: A1Config) -> dict:
 
 def run_calibrate_students(a1: A1Config) -> dict:
     """Fit τ_S per BGE student on design Top-32 so median H_S = H*. Requires indexes."""
-    from opera.r12.a1_config import STUDENTS
+    from r12.a1_config import STUDENTS
     a1.ensure_dirs()
     hstar = H_STAR_FRAC * math.log(32)
     out = {"h_star": hstar, "tau_s": {}}
     n = 64 if a1.smoke else CALIB_N
     for skey, sname in STUDENTS.items():
         v12 = v12_cfg(a1, sname, TEACHERS["L6"], method_tag=f"r12_taus_{skey}")
-        from opera.v12.index import index_paths
+        from v12.index import index_paths
         emb, _ = index_paths(v12)
         if not emb.exists():
             print(f"[r12-cal] skip {skey}: no index yet", flush=True)

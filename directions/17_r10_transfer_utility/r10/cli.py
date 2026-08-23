@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r10.config import add_common_args, config_from_args
+from r10.config import add_common_args, config_from_args
 
 
 def cmd_status(ns):
@@ -41,12 +41,12 @@ def cmd_status(ns):
 
 
 def cmd_audit(ns):
-    from opera.r10.audit import run_audit
+    from r10.audit import run_audit
     run_audit(config_from_args(ns))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r10", description="R10 transfer-utility critic")
+    ap = argparse.ArgumentParser(prog="r10", description="R10 transfer-utility critic")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

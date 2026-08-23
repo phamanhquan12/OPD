@@ -11,9 +11,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.r12.config import D_ON, R_S, R_T, R12Config
-from opera.r12.train import eval_gold, eval_teacher, train_cell
-from opera.r12.world import make_world
+from r12.config import D_ON, R_S, R_T, R12Config
+from r12.train import eval_gold, eval_teacher, train_cell
+from r12.world import make_world
 
 EPS_D = 0.010
 EPS_Q = 0.010

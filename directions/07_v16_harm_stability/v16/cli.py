@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.v16.config import add_common_args, config_from_args
+from v16.config import add_common_args, config_from_args
 
 
 def _cfg(ns):
@@ -27,7 +27,7 @@ def cmd_status(ns):
 
 
 def cmd_diagnose(ns):
-    from opera.v16.diagnose import run_stage_a
+    from v16.diagnose import run_stage_a
     cfg = _cfg(ns)
     smoke = bool(getattr(ns, "smoke", False))
     outs = run_stage_a(cfg, smoke=smoke)
@@ -35,7 +35,7 @@ def cmd_diagnose(ns):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.v16", description="V16 transport variance")
+    ap = argparse.ArgumentParser(prog="v16", description="V16 transport variance")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add(name, help_):

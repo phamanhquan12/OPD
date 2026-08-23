@@ -11,9 +11,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from opera.v12.config import V12Config, git_commit
-from opera.v12.data import load_corpus_texts, load_partition
-from opera.v12.engine import (
+from v12.config import V12Config, git_commit
+from v12.data import load_corpus_texts, load_partition
+from v12.engine import (
     choose_weights,
     opd_loss,
     pack_slates,
@@ -21,10 +21,10 @@ from opera.v12.engine import (
     train_scores,
     virtual_branch,
 )
-from opera.v12.index import load_index
-from opera.v12.student import make_student
-from opera.v12.teacher_cache import make_teacher
-from opera.v12.virtual_optim import clip_grads_, make_adamw
+from v12.index import load_index
+from v12.student import make_student
+from v12.teacher_cache import make_teacher
+from v12.virtual_optim import clip_grads_, make_adamw
 
 
 def load_taus(cfg: V12Config) -> tuple[float, float]:
@@ -33,7 +33,7 @@ def load_taus(cfg: V12Config) -> tuple[float, float]:
     path = cfg.data_dir / f"tau_{cfg.pair_name}.json"
     if not path.exists():
         raise SystemExit(
-            f"missing {path}; run: python -m opera.v12 calibrate --root {cfg.root}"
+            f"missing {path}; run: python -m v12 calibrate --root {cfg.root}"
         )
     raw = json.loads(path.read_text(encoding="utf-8"))
     return float(raw["tau_t"]), float(raw["tau_s"])
@@ -302,8 +302,8 @@ def _mine_static(cfg, student, index, corpus, teacher, qids, qtexts):
 
 
 def _static_subpack(static, idx, qids, qtexts, student, index, n):
-    from opera.v12.engine import SlatePack
-    from opera.v12.routability import freeze_slate
+    from v12.engine import SlatePack
+    from v12.routability import freeze_slate
     rows = static["rows"][np.asarray(idx)]
     logits = torch.from_numpy(static["logits"][np.asarray(idx)])
     doc_ids = [[index.ids[int(j)] for j in r] for r in rows]

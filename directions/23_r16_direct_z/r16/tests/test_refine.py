@@ -7,8 +7,8 @@ import unittest
 import numpy as np
 import torch
 
-from opera.r16.analyze import classify_case, decide
-from opera.r16.refine import promotions, refine_z
+from r16.analyze import classify_case, decide
+from r16.refine import promotions, refine_z
 
 
 class RefineTests(unittest.TestCase):

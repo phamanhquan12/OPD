@@ -9,9 +9,9 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from opera.v12.config import V12Config, slug
-from opera.v12.data import iter_corpus_jsonl, load_corpus_ids
-from opera.v12.student import QueryEncoder
+from v12.config import V12Config, slug
+from v12.data import iter_corpus_jsonl, load_corpus_ids
+from v12.student import QueryEncoder
 
 
 class FrozenIndex:

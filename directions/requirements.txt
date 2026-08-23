@@ -7,5 +7,9 @@ transformers
 huggingface_hub
 pytrec_eval
 beir
+ir-datasets
+tqdm
+scipy
 scikit-learn
 requests
+pytest

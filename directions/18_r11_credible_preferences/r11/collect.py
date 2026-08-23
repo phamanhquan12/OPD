@@ -6,19 +6,19 @@ from pathlib import Path
 
 import numpy as np
 
-from opera.r11.config import R11Config
-from opera.r11.teacher_mc import StochasticTeacher, h0_probe
-from opera.v12.config import V12Config
-from opera.v12.data import CorpusTexts, load_corpus_texts, load_partition
-from opera.v12.engine import retrieve_rows
-from opera.v12.hypothesis import _load_student_at_ckpt
-from opera.v12.index import load_index
-from opera.v12.trecdl import ensure_trecdl
-from opera.v12.train import load_taus
+from r11.config import R11Config
+from r11.teacher_mc import StochasticTeacher, h0_probe
+from v12.config import V12Config
+from v12.data import CorpusTexts, load_corpus_texts, load_partition
+from v12.engine import retrieve_rows
+from v12.hypothesis import _load_student_at_ckpt
+from v12.index import load_index
+from v12.trecdl import ensure_trecdl
+from v12.train import load_taus
 
-from opera.v12._opera_code import ensure_opera_code
+from v12._code_path import ensure_shared_code
 
-ensure_opera_code()
+ensure_shared_code()
 from eval_trecdl import YEARS, load_year  # noqa: E402
 
 

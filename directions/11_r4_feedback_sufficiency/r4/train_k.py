@@ -4,13 +4,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from opera.v12.config import (
+from v12.config import (
     BATCH_QUERIES,
     SPLIT_A,
     SPLIT_B,
     V12Config,
 )
-from opera.r4.config import R4Config
+from r4.config import R4Config
 
 
 def n_for_k(k: int) -> int:
@@ -103,7 +103,7 @@ def ensure_trained(cfg: R4Config, k: int) -> dict:
             "run_dir": str(tcfg.run_dir),
         }
 
-    from opera.v12.train import run_train
+    from v12.train import run_train
 
     print(
         f"[r4] train vanilla k={k} n={tcfg.n} steps={tcfg.steps} "

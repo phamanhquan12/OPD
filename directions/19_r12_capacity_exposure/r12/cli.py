@@ -5,8 +5,8 @@ from __future__ import annotations
 import argparse
 import json
 
-from opera.r12.a1_config import add_a1_args, a1_from_args
-from opera.r12.config import add_common_args, config_from_args
+from r12.a1_config import add_a1_args, a1_from_args
+from r12.config import add_common_args, config_from_args
 
 
 def cmd_status(ns):
@@ -49,67 +49,67 @@ def cmd_status(ns):
 
 
 def cmd_audit(ns):
-    from opera.r12.audit import run_audit
+    from r12.audit import run_audit
     run_audit(config_from_args(ns), quick=bool(ns.quick))
 
 
 def cmd_ladder(ns):
-    from opera.r12.ladder import run_ladder
+    from r12.ladder import run_ladder
     run_ladder(a1_from_args(ns))
 
 
 def cmd_calibrate(ns):
-    from opera.r12.ladder import run_calibrate_students
+    from r12.ladder import run_calibrate_students
     run_calibrate_students(a1_from_args(ns))
 
 
 def cmd_index(ns):
-    from opera.r12.grid import run_indexes
+    from r12.grid import run_indexes
     run_indexes(a1_from_args(ns), which=ns.which)
 
 
 def cmd_train_cell(ns):
-    from opera.r12.train_a1 import run_cell
+    from r12.train_a1 import run_cell
     run_cell(a1_from_args(ns), ns.student, ns.teacher, ns.d_on, ns.cell_seed)
 
 
 def cmd_grid(ns):
-    from opera.r12.grid import run_grid
+    from r12.grid import run_grid
     run_grid(a1_from_args(ns))
 
 
 def cmd_analyze(ns):
-    from opera.r12.analyze_a1 import analyze
+    from r12.analyze_a1 import analyze
     analyze(a1_from_args(ns))
 
 
 def cmd_pipeline_audit(ns):
-    from opera.r12.audit_pipeline import run_pipeline_audit
+    from r12.audit_pipeline import run_pipeline_audit
     run_pipeline_audit(a1_from_args(ns))
 
 
 def cmd_validate(ns):
-    from opera.r12.validate_a1 import run_validate
+    from r12.validate_a1 import run_validate
     run_validate(a1_from_args(ns), run_pilot_on_pass=True)
 
 
 def cmd_pilot(ns):
-    from opera.r12.validate_a1 import run_pilot
+    from r12.validate_a1 import run_pilot
     run_pilot(a1_from_args(ns))
 
 
 def cmd_a12(ns):
-    from opera.r12.a12 import run_a12
+    from r12.a12 import run_a12
     run_a12(a1_from_args(ns))
 
 
 def cmd_a12_analyze(ns):
-    from opera.r12.a12 import analyze_a12
+    from r12.a12 import analyze_a12
     analyze_a12(a1_from_args(ns))
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="opera.r12", description="R12 CE-OPD A0/A1")
+    ap = argparse.ArgumentParser(prog="r12", description="R12 CE-OPD A0/A1")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     def add_a0(name, help_):

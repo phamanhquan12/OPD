@@ -2,12 +2,13 @@
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 
 if [[ "${ACTION}" == "audit" || "${ACTION}" == "r6" ]]; then
-  python3 "${ROOT_DIR}/scripts/build_r6_colab.py" --out "/tmp/_gen_r6_audit.py"
+  python3 "${HERE}/build_r6_colab.py" --out "/tmp/_gen_r6_audit.py"
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r6-$(date -u +%Y%m%dT%H%M%SZ).txt"
   echo "Executing R6 on ${COLAB_SESSION_NAME}; log=${log}"
@@ -21,7 +22,7 @@ if [[ "${ACTION}" == "audit" || "${ACTION}" == "r6" ]]; then
 fi
 
 if [[ "${ACTION}" == "long256" ]]; then
-  python3 "${ROOT_DIR}/scripts/build_r6_colab.py" --out "/tmp/_gen_r6_long.py" \
+  python3 "${HERE}/build_r6_colab.py" --out "/tmp/_gen_r6_long.py" \
     --steps 10000 --ks 256 --primary-only
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r6-long256-$(date -u +%Y%m%dT%H%M%SZ).txt"

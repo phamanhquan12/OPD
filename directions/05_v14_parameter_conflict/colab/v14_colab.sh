@@ -3,12 +3,13 @@
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 
 if [[ "${ACTION}" == "stage-a" || "${ACTION}" == "a" ]]; then
-  python3 "${ROOT_DIR}/scripts/build_v14_colab_stage_a.py" --out "/tmp/_gen_v14_stage_a.py"
+  python3 "${HERE}/build_v14_colab_stage_a.py" --out "/tmp/_gen_v14_stage_a.py"
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-v14a-$(date -u +%Y%m%dT%H%M%SZ).txt"
   echo "Executing V14-A on ${COLAB_SESSION_NAME}; log=${log}"

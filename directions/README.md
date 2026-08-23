@@ -1,10 +1,12 @@
 # Code by direction
 
-Each folder has a README plus **that proposal’s unique code**. The MS MARCO
-helpers that every V12–R16 experiment imported (`opera.v12`, `opera/code`) are
-**not** copied into each folder. They live once in [`_shared/`](_shared/README.md).
+How to run a clone: [`REPRODUCE.md`](REPRODUCE.md).
 
-`01_freshness_opd/opera_code/` is different: those are the older OPERA-phase
+Each folder has a README plus **that proposal’s unique code**. The MS MARCO
+helpers that every V12–R16 experiment imported (`v12`, `scripts/code`) are
+**not** copied into each folder. They live once in [`_shared/scripts/`](_shared/README.md).
+
+`01_freshness_opd/beir_helpers/` is different: those are the older OPERA-phase
 scripts for the freshness study, not a duplicate of the V12 runtime.
 
 | Folder | Direction | Status |
@@ -37,4 +39,4 @@ Shared scientific narrative: [`../README.md`](../README.md) and [`../canvas_note
 
 Weights and MS MARCO passages are downloaded at run time (Hugging Face / BEIR / NIST). They are not in git.
 
-Shared runtime: [`_shared/opera/v12`](_shared/opera/v12) (corpus, index, teacher cache) and [`_shared/opera/code`](_shared/opera/code) (download/eval). Colab scripts still expect the original workspace `On-Policy-Distill/opera`.
+Shared runtime: [`_shared/scripts/v12`](_shared/scripts/v12) (corpus, index, teacher cache) and [`_shared/scripts/code`](_shared/scripts/code) (download/eval). Colab scripts still expect the original workspace `On-Policy-Distill/opera`.

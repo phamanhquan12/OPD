@@ -2,7 +2,8 @@
 set -euo pipefail
 export PATH="${HOME}/.local/bin:${PATH}"
 export COLAB_SESSION_NAME="${COLAB_SESSION_NAME:-v12-csropd}"
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT_DIR="$(cd "${HERE}/.." && pwd)"
 cd "${ROOT_DIR}"
 ACTION="${1:-help}"
 
@@ -21,14 +22,14 @@ run_exec() {
 }
 
 if [[ "${ACTION}" == "cheap" ]]; then
-  python3 "${ROOT_DIR}/scripts/build_r9_colab.py" --out "/tmp/_gen_r9_cheap.py" --skip-encoder
+  python3 "${HERE}/build_r9_colab.py" --out "/tmp/_gen_r9_cheap.py" --skip-encoder
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r9-cheap-$(date -u +%Y%m%dT%H%M%SZ).txt"
   run_exec "/tmp/_gen_r9_cheap.py" "${log}" 1800
 fi
 
 if [[ "${ACTION}" == "audit" || "${ACTION}" == "r9" ]]; then
-  python3 "${ROOT_DIR}/scripts/build_r9_colab.py" --out "/tmp/_gen_r9_audit.py"
+  python3 "${HERE}/build_r9_colab.py" --out "/tmp/_gen_r9_audit.py"
   mkdir -p "${ROOT_DIR}/colab_logs"
   log="${ROOT_DIR}/colab_logs/${COLAB_SESSION_NAME}-r9-$(date -u +%Y%m%dT%H%M%SZ).txt"
   run_exec "/tmp/_gen_r9_audit.py" "${log}" "${COLAB_EXEC_TIMEOUT:-7200}"

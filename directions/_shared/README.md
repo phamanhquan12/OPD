@@ -1,18 +1,17 @@
-# Shared `opera` runtime
+# Shared scripts (MS MARCO runtime)
 
-This is the **one** copy of the MS MARCO helpers that every V12–R16 folder
-used to duplicate:
+This folder used to be imported as the Python package `opera`. It is now a
+plain scripts directory. Put it on `PYTHONPATH` and import the packages inside:
 
-- `opera/v12/` — corpus download, frozen index, teacher cache, train/eval
-- `opera/code/` — `prep_data.py`, TREC/BEIR eval, encoding
-
-Direction folders no longer wrap this tree. They only keep the unique package
-for that proposal (`r16/`, `v13/`, …).
+- `v12/` — corpus download, frozen index, teacher cache, train/eval
+- `code/` — `prep_data.py`, TREC/BEIR eval, encoding (`ce_score.py`)
 
 ```bash
-export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
-python -m opera.v12 prepare-data --root $V12_ROOT
+export PYTHONPATH="$(python <repo>/directions/set_pythonpath.py)${PYTHONPATH:+:$PYTHONPATH}"
+python -m v12 prepare-data --root $V12_ROOT
 ```
 
-Unique packages (`opera.r16`, …) still live in the original workspace at
-`On-Policy-Distill/opera/`, or as `r16/` inside `23_r16_direct_z/`.
+V15’s unique package is `qopd` (`python -m qopd`), not `v15`.
+
+The live Colab workspace still uses `On-Policy-Distill/opera`. These snapshots
+are what GitHub readers should run.
