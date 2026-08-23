@@ -26,7 +26,7 @@ Data: same MS MARCO 8.8M + TREC DL 19/20. K=32. τ_S≈0.0131, τ_T≈0.674. 512
 Hugging Face + ir-datasets/NIST (no files in git):
 
 ```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
+export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
 export V12_ROOT=/path/to/drive/OPD/v12   # corpus, index, teacher cache
 python -m opera.v12 prepare-data --root $V12_ROOT
 python -m opera.v12 build-index --root $V12_ROOT
@@ -51,21 +51,21 @@ Signatures real (std Rᵀ=0.283). CKA 0.377→0.378. A0b ρ(Rᴬ,Rᴮ)=0.173 (ba
 
 ## Layout
 
-- `opera/r15/` — a0, a0b, meaning, analyze
-- `opera/r13/` student paths
-- `opera/v12/` + `opera/code/`
+- `r15/` — code unique to this direction
+- `colab/` — Colab launchers (if present)
+- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/opera/`](../_shared/README.md).
+
 
 ## Notes
 
 Do not implement relation / CKA distillation on this pair. Do not add Qwen.
 
-To import `opera.*` from this folder:
+To use the shared runtime (corpus prep / index / `opera.v12`):
 
 ```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
+export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
 ```
 
-Colab launchers under `colab/` were written for the original workspace
-(`/mnt/d/OPD` + package `On-Policy-Distill/opera`). They still work from that
-layout. From this snapshot, prefer `python -m opera.<pkg> ...` with `PYTHONPATH`
-set as above.
+This folder’s unique sources are the top-level package directories listed above
+(not a second copy of `opera/v12` or `opera/code`). Colab scripts still expect
+the original workspace (`On-Policy-Distill/opera`).

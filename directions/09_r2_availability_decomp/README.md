@@ -24,7 +24,7 @@ Same V12 MiniLM query encoder + BGE-m3 teacher, evaluated on the frozen R1 512×
 Hugging Face + ir-datasets/NIST (no files in git):
 
 ```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
+export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
 export V12_ROOT=/path/to/drive/OPD/v12   # corpus, index, teacher cache
 python -m opera.v12 prepare-data --root $V12_ROOT
 python -m opera.v12 build-index --root $V12_ROOT
@@ -48,21 +48,21 @@ C_available vs C_student on the R1 block. Feeds R3 masks and R4 K-sweep.
 
 ## Layout
 
-- `opera/r2/` — decompose, mask, complete
-- `opera/r1/` reused
-- `opera/v12/` + `opera/code/`
+- `r2/` — code unique to this direction
+- `colab/` — Colab launchers (if present)
+- Shared MS MARCO runtime (download, index, eval) is **not** copied here. Use [`../_shared/opera/`](../_shared/README.md).
+
 
 ## Notes
 
 Keep with the MiniLM 512×512 block. Do not ship as a sampler.
 
-To import `opera.*` from this folder:
+To use the shared runtime (corpus prep / index / `opera.v12`):
 
 ```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
+export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
 ```
 
-Colab launchers under `colab/` were written for the original workspace
-(`/mnt/d/OPD` + package `On-Policy-Distill/opera`). They still work from that
-layout. From this snapshot, prefer `python -m opera.<pkg> ...` with `PYTHONPATH`
-set as above.
+This folder’s unique sources are the top-level package directories listed above
+(not a second copy of `opera/v12` or `opera/code`). Colab scripts still expect
+the original workspace (`On-Policy-Distill/opera`).

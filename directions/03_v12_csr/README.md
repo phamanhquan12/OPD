@@ -26,7 +26,7 @@ Data: MS MARCO passage collection (BeIR/msmarco, ~8.8M) + TREC DL 2019/2020.
 Hugging Face + ir-datasets/NIST (no files in git):
 
 ```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
+export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
 export V12_ROOT=/path/to/drive/OPD/v12   # corpus, index, teacher cache
 python -m opera.v12 prepare-data --root $V12_ROOT
 python -m opera.v12 build-index --root $V12_ROOT
@@ -54,21 +54,21 @@ Headroom ΔnDCG@10 ≈ +0.097 vs MiniLM. H1 p_harm ≈ 0.221. H2 R² ≈ 0.016 (
 
 ## Layout
 
-- `opera/v12/` — data, index, train, H1/H2, virtual AdamW
-- `opera/code/` — MS MARCO prep, TREC/BEIR eval
-- `colab/` — Colab CLI wrappers
+- `v12/` — CSR-OPD implementation (this direction’s code)
+- `colab/` — Colab launchers
+- Dataset download/eval helpers are in [`../_shared/opera/code/`](../_shared/README.md). Later rounds reuse this same `v12` package from `_shared` instead of copying it again.
+
 
 ## Notes
 
 No labels in the training rule. Qwen pair is Stage 6 only and was not run.
 
-To import `opera.*` from this folder:
+To use the shared runtime (corpus prep / index / `opera.v12`):
 
 ```bash
-export PYTHONPATH="$(pwd):$PYTHONPATH"
+export PYTHONPATH="<repo>/directions/_shared:$PYTHONPATH"
 ```
 
-Colab launchers under `colab/` were written for the original workspace
-(`/mnt/d/OPD` + package `On-Policy-Distill/opera`). They still work from that
-layout. From this snapshot, prefer `python -m opera.<pkg> ...` with `PYTHONPATH`
-set as above.
+This folder’s unique sources are the top-level package directories listed above
+(not a second copy of `opera/v12` or `opera/code`). Colab scripts still expect
+the original workspace (`On-Policy-Distill/opera`).
