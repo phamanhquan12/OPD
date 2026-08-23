@@ -1,0 +1,1 @@
+`GO_R16_AMORTIZATION` (Case A). AQR **not implemented**.

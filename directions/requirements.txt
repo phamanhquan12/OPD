@@ -1,0 +1,11 @@
+torch
+numpy
+pandas
+pyarrow
+sentence-transformers
+transformers
+huggingface_hub
+pytrec_eval
+beir
+scikit-learn
+requests

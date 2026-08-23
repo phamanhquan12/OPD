@@ -1,5 +1,7 @@
 # What we tried, in plain language
 
+**Other agents:** Cursor canvases are IDE-only. Read [`canvas_notes/README.md`](canvas_notes/README.md) (or [`AGENTS.md`](AGENTS.md)) for the same numbers and locks in markdown. Per-direction code (data prep, models, train, eval) is in [`directions/`](directions/README.md).
+
 This note explains every proposal we actually ran. No code. The goal throughout was the same:
 
 **Can a cheap search model learn to rank like an expensive reranker, using only the reranker’s scores on documents the cheap model already retrieved?**
@@ -358,3 +360,9 @@ The vector barely moves (cosine with the original ≈ **0.98**). Most of the gai
 **Still closed:** another Top-32 selector, critic, replay, MiniLM-depth ladder, or relation loss on BGE × MiniLM.
 
 **Still open:** teach one encoder to produce R16’s corrected question vectors at test time, without calling MiniLM — after checking that this is actually new versus TOUR/ReFIT.
+
+---
+
+## Code by direction
+
+Each proposal has a folder under [`directions/`](directions/README.md) with a README plus the code used for download, data prep, models, the experiment, and evaluation. Weights and the 8.8M MS MARCO collection are not in git.

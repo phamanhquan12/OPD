@@ -1,0 +1,1 @@
+Diagnostic succeeded: C_fixed-doc ≈ 0.70; student still ~0.

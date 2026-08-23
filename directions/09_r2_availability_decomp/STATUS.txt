@@ -1,0 +1,1 @@
+Diagnostic used by R3–R9. Not a method.

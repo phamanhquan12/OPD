@@ -1,0 +1,1 @@
+A0 toy `GO_R12_A0`; real BGE `KILL_R12_CAPACITY`. Invalid τ-swap grid does not count.

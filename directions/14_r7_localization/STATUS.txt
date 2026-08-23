@@ -1,0 +1,1 @@
+Diagnostic. Shared encoder can memorize RKL (C≈0.32) but does not generalize from 476k train.

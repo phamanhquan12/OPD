@@ -1,0 +1,1 @@
+Diagnostic. Reverse-KL reaches ~0.31, not the 0.70 oracle. Shared encoder ~0.
