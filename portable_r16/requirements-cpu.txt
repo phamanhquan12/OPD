@@ -1,0 +1,4 @@
+numpy>=1.21
+pyyaml>=5.4
+pytest>=7.0
+torch

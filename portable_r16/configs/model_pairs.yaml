@@ -1,0 +1,13 @@
+pairs:
+  primary:
+    student_id: BAAI/bge-base-en-v1.5
+    student_revision: a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+    teacher_id: cross-encoder/ms-marco-MiniLM-L-6-v2
+    teacher_revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+    query_prefix: "Represent this sentence for searching relevant passages: "
+  secondary_frozen:
+    student_id: BAAI/bge-small-en-v1.5
+    student_revision: null
+    teacher_id: cross-encoder/ms-marco-MiniLM-L-6-v2
+    teacher_revision: 233902d25c440f23af6f7d6e94d2946bac0bee0a
+    note: "Second non-Qwen pair; freeze IDs before ADC latency gates. Do not run Qwen."

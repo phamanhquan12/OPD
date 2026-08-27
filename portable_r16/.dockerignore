@@ -1,0 +1,12 @@
+.git
+__pycache__
+*.pyc
+.pytest_cache
+.venv
+runs
+data
+cache
+scratch
+*.egg-info
+.tmp_*
+scripts/bootstrap_inside.sh

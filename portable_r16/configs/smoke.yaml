@@ -1,0 +1,7 @@
+n_queries: 8
+n_docs: 64
+dim: 32
+k: 8
+refine_steps: 8
+lr: 0.05
+device: cpu

@@ -1,0 +1,28 @@
+# Scientifically frozen before ICRD collection. Four regimes are too few for
+# state-population inference; bootstrap is conditional on this closed list.
+states:
+  - id: exact_fp32
+    kind: exact
+    nprobe: null
+  - id: ivfpq_s13
+    kind: ivfpq
+    nlist: 1024
+    m: 16
+    nbits: 8
+    nprobe: 16
+    seed: 13
+  - id: ivfpq_s17
+    kind: ivfpq
+    nlist: 1024
+    m: 16
+    nbits: 8
+    nprobe: 16
+    seed: 17
+  - id: ivfpq_s29
+    kind: ivfpq
+    nlist: 1024
+    m: 16
+    nbits: 8
+    nprobe: 32
+    seed: 29
+inference: conditional_on_listed_states

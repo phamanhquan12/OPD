@@ -1,0 +1,5 @@
+numpy>=1.21
+pyyaml>=5.4
+sentence-transformers
+transformers
+huggingface_hub
